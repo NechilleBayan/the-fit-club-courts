@@ -89,6 +89,66 @@ a { color: inherit; text-decoration: none; }
 .nav-links a.accent { color: var(--blue-light); font-weight: 500; }
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; font-size: 26px; color: #111; }
 
+/* ---------- Nav: hover underline + active-page indicator ---------- */
+.nav-links a:not(.btn) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 2px;
+}
+.nav-links a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .22s ease;
+}
+.nav-links a:not(.btn):hover::after,
+.nav-links a:not(.btn).active::after { transform: scaleX(1); }
+.nav-links a:not(.btn).active { color: #000; font-weight: 700; }
+
+/* Book Now button — active state (on the booking page) */
+.nav-links a.btn.active {
+  background: var(--green-dark);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.28), 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+.nav-links a.btn.active:hover { transform: none; }
+
+/* Live Queue "live" indicator (pulsating green dot) */
+.nav-live { display: inline-flex; align-items: center; }
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: 0 0 auto;
+}
+.live-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+  animation: livePulse 1.5s ease-out infinite;
+}
+@keyframes livePulse {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  70%  { transform: scale(2.8); opacity: 0; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::before { animation: none; }
+}
+
 /* ---------- Cards ---------- */
 .card {
   background: var(--card);

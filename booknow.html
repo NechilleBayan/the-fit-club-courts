@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book A Court — The Fit Club Courts</title>
+  <title>Book A Court | The Fit Club Courts</title>
   <meta name="description" content="Reserve your pickleball court at The Fit Club Courts, Silway-8, Polomolok." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,9 +21,9 @@
       <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">&#9776;</button>
       <nav class="nav-links" id="navlinks">
         <a href="faq.html">FAQ</a>
-        <a class="accent" href="queue.html?screen=1">Live Queue</a>
+        <a class="nav-live" href="queue.html?screen=1"><span class="live-dot" aria-hidden="true"></span>Live Queue</a>
         <a href="login.html">Login</a>
-        <a class="btn btn-green btn-sm" href="booknow.html" style="color:#fff;">Book Now</a>
+        <a class="btn btn-green btn-sm active" href="booknow.html" style="color:#fff;">Book Now</a>
       </nav>
     </div>
   </header>
@@ -146,7 +146,7 @@
       selectedDay = i; selectedTime = null;
       document.querySelectorAll('#dayGrid .slot').forEach(function (s) { s.classList.remove('selected'); });
       el.classList.add('selected');
-      document.getElementById('slotTitle').textContent = 'Select a Time Slot — ' + DAYS[i].day + ' ' + DAYS[i].date;
+      document.getElementById('slotTitle').textContent = 'Select a Time Slot: ' + DAYS[i].day + ' ' + DAYS[i].date;
       renderTimes();
       document.getElementById('bookMsg').textContent = '';
     }

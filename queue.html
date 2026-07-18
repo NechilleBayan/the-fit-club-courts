@@ -11,9 +11,25 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="The Fit Club Courts home">
+        <img class="brand-logo" src="logo.png" alt="The Fit Club Courts" />
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">&#9776;</button>
+      <nav class="nav-links" id="navlinks">
+        <a href="faq.html">FAQ</a>
+        <a class="nav-live active" href="queue.html?screen=1"><span class="live-dot" aria-hidden="true"></span>Live Queue</a>
+        <a href="login.html">Login</a>
+        <a class="btn btn-green btn-sm" href="booknow.html" style="color:#fff;">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
   <div class="queue-board">
     <div class="qb-topbar">
-      <div class="qb-title">THE FIT CLUB COURTS &mdash; LIVE QUEUE</div>
+      <div class="qb-title">THE FIT CLUB COURTS &middot; LIVE QUEUE</div>
       <div class="qb-sub" id="qbSub">Open Play</div>
       <div class="qb-clock" id="qbClock">--:--</div>
     </div>
@@ -29,7 +45,7 @@
 
     var grid = document.getElementById('qbGrid');
 
-    // Four courts, each with 4 numbered rows (players join via QR scan — empty here)
+    // Four courts, each with 4 numbered rows (players join via QR scan, empty here)
     function courtPanel(n) {
       var rows = '';
       for (var i = 1; i <= 4; i++) {
