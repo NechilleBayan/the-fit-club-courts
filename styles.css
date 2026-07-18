@@ -593,6 +593,54 @@ a { color: inherit; text-decoration: none; }
 .demand-cta { text-align: center; margin-top: 26px; }
 .demand-note { text-align: center; color: var(--muted); font-size: 14px; margin: 14px 0 0; }
 
+/* ---------- Open Play section (conversion redesign) ---------- */
+.op-sub {
+  text-align: center; color: var(--green-dark); font-weight: 700;
+  letter-spacing: .5px; text-transform: uppercase; font-size: 13px; margin: 8px 0 14px;
+}
+.op-body { text-align: center; color: var(--ink-soft); max-width: 600px; margin: 0 auto 22px; font-size: 16px; }
+.op-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+
+.btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
+.btn-outline:hover { background: #f9fafb; border-color: var(--muted); }
+
+/* Featured "tonight" card */
+.op-tonight {
+  border: 2px solid var(--green); border-radius: 18px;
+  background: linear-gradient(180deg, #f0fdf4, #ffffff);
+  padding: 24px 26px; margin: 0 0 26px;
+  display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap;
+}
+.op-tonight .t-left { flex: 1 1 320px; }
+.op-tonight .t-tag {
+  display: inline-block; background: var(--green); color: #04340f;
+  font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 999px;
+}
+.op-tonight h3 { margin: 12px 0 2px; font-size: 22px; }
+.op-tonight .t-time { margin: 0; font-weight: 700; color: var(--ink); }
+.op-tonight .t-desc { margin: 8px 0 0; color: var(--ink-soft); font-size: 15px; }
+.op-tonight .t-right { text-align: center; flex: 0 0 auto; }
+.op-tonight .t-slots { color: var(--green-dark); font-weight: 800; font-size: 18px; margin-bottom: 12px; }
+
+/* Week grid of compact day cards */
+.op-week { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.op-day {
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 18px;
+  background: #fff; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+}
+.op-day.featured { border-color: var(--green); background: linear-gradient(180deg, #f0fdf4, #ffffff); }
+.op-day .d-date { font-weight: 700; font-size: 15px; }
+.op-day .d-time { color: var(--muted); font-size: 13px; margin-top: -4px; }
+.op-day .d-note { font-size: 12px; font-weight: 700; color: #b45309; }
+.op-day .btn { margin-top: auto; align-self: stretch; justify-content: center; }
+
+.op-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+.op-badge.available { background: #dcfce7; color: #166534; }
+.op-badge.filling   { background: #fef9c3; color: #854d0e; }
+.op-badge.almost    { background: #ffedd5; color: #9a3412; }
+.op-badge.full      { background: #fee2e2; color: #991b1b; }
+
 /* ---------- Problem ---------- */
 .problem { background: #111; color: #f3f4f6; }
 .problem h2 { color: #fff; }

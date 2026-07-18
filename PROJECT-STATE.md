@@ -107,6 +107,27 @@ vending-machine suggestion (authentic).
 Note: hero eyebrow still reads "SILWAY-8 · POLOMOLOK, SOUTH COTABATO" (factual
 barangay location tag; user only renamed the community line). Change if desired.
 
+## Milestone: Open Play section conversion redesign — DONE
+Replaced the "This Week's Open Play" slot-counter table (rows of 00/50 that
+undercut the urgency copy) with a conversion layout:
+- Intro: subhead (7 PM-11 PM daily / 50 slots / beginner-friendly), body copy,
+  primary CTA "Join Open Play" + outline "View Court Availability"
+- Featured "Tonight's Open Play" card (green) with "50 slots available"
+- Compact weekly cards with soft status badges instead of raw counts
+  (0-9 Available, 10-24 Open slots, 25-39 Filling up, 40-49 Almost full, 50 Full)
+- Fri Jul 17 shown as "Filling up · 23 spots left" (only day past ~25% booked),
+  green-highlighted card, to keep the urgency without exposing empty days
+- styles.css: .op-sub/.op-body/.op-cta/.op-tonight/.op-week/.op-day/.op-badge,
+  new .btn-outline. Old .bookings table CSS left unused (harmless)
+- Verified in browser
+
+## Milestone: nav hover + active indicator + live dot — DONE
+- Animated green underline on nav-link hover; active page bold + underlined
+- Live Queue pulsating green dot (prefers-reduced-motion aware)
+- Book Now button active state on booking page
+- Shared nav header added to queue.html board; Live Queue active there
+- Remaining page-title/pricing/queue em-dashes removed
+
 ### Still open / possible next steps
 - Owner may still send star counts → add star rows to testimonial cards.
 - booknow.html is still the simple demo (7-11pm slots); could be upgraded to mirror the
