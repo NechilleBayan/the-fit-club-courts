@@ -469,6 +469,7 @@ a { color: inherit; text-decoration: none; }
 .bday-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
 .bday {
   flex: 0 0 122px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
   border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; text-align: center;
   cursor: pointer; background: #fafafa;
   transition: border-color .12s ease, background .12s ease, transform .12s ease;
