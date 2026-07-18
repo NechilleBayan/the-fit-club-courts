@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs — The Fit Club Courts</title>
+  <meta name="description" content="Everything you need to know about rates, bookings, account setup, and court guidelines at The Fit Club Courts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="The Fit Club Courts home">
+        <img class="brand-logo" src="logo.png" alt="The Fit Club Courts" />
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">&#9776;</button>
+      <nav class="nav-links" id="navlinks">
+        <a href="faq.html">FAQ</a>
+        <a class="accent" href="queue.html?screen=1">Live Queue</a>
+        <a href="login.html">Login</a>
+        <a class="btn btn-green btn-sm" href="booknow.html" style="color:#fff;">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" style="padding-top:40px;">
+      <p class="eyebrow">Good to know</p>
+      <h1 class="section-title" style="font-size:clamp(28px,4vw,40px);">Frequently Asked Questions</h1>
+      <p class="lead-in">Everything you need to know about rates, bookings, account setup, and court guidelines.</p>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">What are the rates at The Fit Club Courts today? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>Our current standard rates are as follows:<br>&#8226; <strong>Open Play:</strong> &#8369;150.00 per person<br>&#8226; <strong>Book A Court:</strong> &#8369;250.00 per hour</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What is the difference between Book A Court and Open Play? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>Book A Court is a private reservation scheme available from 6:00 AM to 5:00 PM only. You can reserve one or more vacant courts for an hour (or longer) for your exclusive use. Open Play is a more social setting structured on an individual basis where players share court availability, making it perfect for solo players or smaller groups looking to join ongoing rotations. This is played from 6:00 PM onwards.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">For Book A Court, can I bring my friends with me after payment? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>Yes, absolutely! Since you are renting the entire space, you can bring your group. However, please note that your group is restricted to playing strictly on the specific court assigned to your reservation for the hour(s) you booked and completed payment for.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">For Open Play, can I bring my friends? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>Yes, you can bring friends, but Open Play follows a strict one-to-one individual scheme. Unlike private court rentals, each of your friends must Create An Account individually, register, and complete their own payment before they can be cleared to enter and join the court session.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How do I create an account? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>To register, simply click on the "Sign Up" button on the navigation bar, or head over directly to our <a href="register.html" style="color:var(--blue);font-weight:700;">Registration Page</a>. Fill in your required account details, verify your email, and you'll be ready to start booking courts in under a minute.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Why is a Nickname / Player Name required during registration? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>Your chosen nickname is a core feature of the Fit Club experience! This name will be displayed up on our <strong>Big Screens</strong> inside the court complex area to show live game tracking, schedules, and active player assignments. Pick something recognizable to your team!</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Why do you ask for my Sex and Date of Birth? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>We ask for this information strictly for anonymized internal demographic and analytics purposes. Understanding our court community's age range and gender distribution helps us optimize club peak hours, design better tournament brackets, and tailor future physical events specifically to our player base.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Can I register using my Google Account? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>Yes! To make things effortless, we support Google One-Click Registration on the signup page. This securely links your profile without needing to create yet another unique password to memorize.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What happens to the court records at the end of the day? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>To keep the platform operating seamlessly and to ensure accurate daily timetables, all daily booking assignments and court rotation records are automatically reset and cleared at exactly 4:00 AM every morning. Advanced recurring bookings are locked safely in our main schedule.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Where is the specific location to edit my profile? <span class="chev">&#9662;</span></button>
+          <div class="faq-a"><p>Look for your profile photo in the header navigation menu and click it. A dropdown menu will appear; simply select 'Manage Profile'.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-more"><a class="btn btn-green" href="booknow.html">Book Your Slot</a></div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h4>The Fit Club Courts</h4>
+          <p>Silway-8 (632W+C93)</p>
+          <p>Polomolok, South Cotabato</p>
+          <p class="addr-tag">Premium Pickleball E-Booking and Queuing System</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="booknow.html">Book Now</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="queue.html?screen=1">Live Queue 6am</a></li>
+            <li><a href="queue.html?screen=2">Live Queue 6pm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Email:</p>
+          <p><a href="mailto:thefitclubph@gmail.com">thefitclubph@gmail.com</a></p>
+          <p>Phone: +63 999 195 3170</p>
+          <h4 style="margin-top:20px;">Follow Us</h4>
+          <a class="social" href="#" aria-label="Facebook">&#128998;</a>
+        </div>
+        <div class="feedback">
+          <h4>Send us Feedback</h4>
+          <form onsubmit="return sendFeedback(event)">
+            <input type="email" placeholder="Your Email" required />
+            <textarea placeholder="Comments / Suggestions..." required></textarea>
+            <button type="submit" class="btn btn-blue btn-sm">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 The Fit Club Courts. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

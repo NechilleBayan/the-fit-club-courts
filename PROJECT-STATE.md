@@ -1,0 +1,94 @@
+# PROJECT-STATE — The Fit Club Courts (recreation)
+
+Recreation of https://thefitclubcourts.com/ as a static site.
+
+## Live site structure (verified via browser)
+- `index.php` — homepage (recreated in `index.html`) ✓
+- `login.php` — "Sign In" card, circular Google G button, "Register here" link
+- `register.php` — "Create Your Account" form: Full Name, Nick, Sex (M/F), DOB, Mobile#, Gmail, Upload Photo / Selfie, Register Account
+- `booknow.php` — booking (requires auth on live site; redirects to login)
+- `tv1.php` / `tv2.php` — live queue TV board: 2x2 court grid (COURT-1..4, 4 rows each) + tall Beginner (blue) / Intermediate (amber) wait lists (rows 1-30). Nav labels these "Queue-1" / "Queue-2".
+- `profile.php` — user profile (auth-gated, not recreated)
+
+## Design system
+Monospace (Roboto Mono), rounded white cards on concrete texture, green/blue pill buttons, dark sponsor wall + black footer. Captured in `styles.css`.
+
+## Milestone: complete the multi-page recreation — DONE
+- [x] Homepage (index.html)
+- [x] login.html — Sign In card + circular Google G button
+- [x] register.html — full form (Name/Nick/Sex/DOB/Mobile/Gmail/Photo/Selfie)
+- [x] booknow.html — day + time-slot picker with confirm (demo JS)
+- [x] queue.html (?screen=1 / ?screen=2 → TV board: 4 courts + 2 wait lists)
+- [x] Nav links wired across all pages
+- [x] script.js: submitRegister, sendFeedback, toggleRules
+
+## Verified in browser (served via local HTTP)
+- queue board matches live tv1.php layout (2x2 courts, blue Beginner / amber Intermediate)
+- login matches live login.php (circular G, "Register here")
+- register matches live register.php field-for-field
+- booking flow works end-to-end (select day → time → confirm → success msg)
+
+Note: interactive backend (real Google auth, camera, live queue data, persistence)
+is not reproduced — this is a faithful static/visual recreation.
+
+## Authenticated-area findings (captured via owner's logged-in session, 2026)
+(Personal account data was viewed but intentionally NOT stored here or in any file.)
+
+### Logged-in homepage
+- Nav gains an account chip (avatar + name) with dropdown: Manage Profile / FAQs / Logout.
+- Hero swaps the two Login/Create-Account buttons for a single black **BOOK NOW!** button.
+- Real brand logo: "The Fit Club" script + pickleball as the dot in "i", "COURTS" underline (splash screen).
+
+### Real booking flow (booknow.php)
+- "Booked By: <name>" auto-filled from account.
+- Step 1: radio — **Book a Court** vs **Open Play**.
+- Step 2: **calendar** (month grid) — "Click a date to continue. Book A Court (6am-7pm) | Open Play (7pm-11pm)". Days show live "OP: NN" open-play counts.
+- Book a Court → date opens modal "Available Times for <date>": hourly slots 6:00AM–6:00PM, each **PHP 250.00**, multi-select, "Confirm Selected Times".
+- Open Play → date + "Choose a Skill Level: Beginner / Intermediate" (no hourly price in flow).
+- Both require waiver checkbox: "I read, understand, and accept The Fit Club Courts waiver policy." then Confirm Booking.
+
+### Manage Profile (update_register.php)
+- "Edit Profile Settings" — Full name, Nickname, Mobile, Gmail, photo upload + "Current Profile Photo" + Initialize Camera, Save Changes, Return to Main Dashboard. (No DOB/Sex here.)
+
+### FAQs page (faqs.php) — full copy captured
+- **Rates: Open Play 150.00/person · Book A Court 250.00/hour.**
+- Book A Court = private court rental 6AM–5PM, by the hour, exclusive use (group ok but confined to your court).
+- Open Play = social, individual one-to-one scheme, shared courts, from 6PM; each friend must register + pay individually.
+- Nickname shown on the in-venue **Big Screens** for live game tracking.
+- Sex/DOB collected for anonymized demographic/analytics.
+- Google one-click registration supported.
+- All daily booking/rotation records auto-reset at **4:00 AM** daily.
+- Profile edit via header dropdown → Manage Profile.
+
+### Implication
+This supplies the exact data the flip plan flagged as missing: real pricing (250/hr, 150/pp)
+and objection-handling FAQ copy. Enough to (a) extend the faithful clone with these
+authenticated pages, or (b) build the improved funnel with real numbers.
+
+## Milestone: FLIP build — DONE (user chose "Flip only, replace")
+Real brand assets supplied by owner: logo.png, hero.png, background.jpg, openplay.png, paddle.png.
+Removed image slots not available: courts tile, action shot, QR scan, big-screen.
+
+- [x] Backed up faithful clone -> index-clone-backup.html (deletable)
+- [x] styles.css: real concrete bg, brand-logo, full FLIP block (hero overlay, problem,
+      solution split, testimonials, pricing cards, steps, mini-FAQ accordion, lead capture)
+- [x] index.html REPLACED with improved funnel:
+      hero(real photo+benefit copy+Book CTA) → live demand → problem → solution(paddle) →
+      proof(openplay + 3 real testimonials) → pricing(₱150/₱250) → how-it-works →
+      mini-FAQ → email lead capture → final CTA → sponsors → footer
+- [x] pricing.html — full pricing + "which is right for me" + real numbers
+- [x] faq.html — verbatim FAQ copy from live faqs.php, accordion
+- [x] script.js: toggleFaq(), subscribeLead() added
+- [x] login/register/booknow nav updated to logo + Pricing/FAQ/Live Queue/Login/Book Now
+- [x] Verified in browser: all sections render, FAQ accordion works, pricing shows ₱
+
+### Testimonials
+3 supplied (Nesh T., Shobe A., Sheng A.), kept VERBATIM incl. Taglish/Bisaya. No star
+ratings shown (owner didn't provide counts; not fabricating). Nesh quote kept incl. its
+vending-machine suggestion (authentic).
+
+### Still open / possible next steps
+- Owner may still send star counts → add star rows to testimonial cards.
+- booknow.html is still the simple demo (7-11pm slots); could be upgraded to mirror the
+  real calendar + 250/hr time modal discovered in the authenticated flow.
+- No real court "action"/QR/big-screen photos yet — sections that would use them omitted.

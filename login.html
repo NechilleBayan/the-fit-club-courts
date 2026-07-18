@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — The Fit Club Courts</title>
+  <meta name="description" content="Sign in to The Fit Club Courts with your connected Google account." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="The Fit Club Courts home">
+        <img class="brand-logo" src="logo.png" alt="The Fit Club Courts" />
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">&#9776;</button>
+      <nav class="nav-links" id="navlinks">
+        <a href="faq.html">FAQ</a>
+        <a class="accent" href="queue.html?screen=1">Live Queue</a>
+        <a href="login.html">Login</a>
+        <a class="btn btn-green btn-sm" href="booknow.html" style="color:#fff;">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-wrap">
+      <section class="card auth-card">
+        <h2>Sign In</h2>
+        <p class="sub">Verify your identity instantly via your connected Google account</p>
+
+        <button class="g-circle" type="button" aria-label="Sign in with Google" onclick="alert('Google sign-in is not wired up in this static recreation.')">G</button>
+
+        <div class="auth-divider"></div>
+        <p class="auth-inline">New to the Club? <a href="register.html">Register here</a></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== SPONSORS ===================== -->
+  <section class="sponsors">
+    <div class="container">
+      <h3>OUR SPONSORING PARTNERS</h3>
+      <div class="logo-grid">
+        <div class="logo"><span class="big">AQUA FROST</span><span class="sub">ICE &amp; WATER REFILLING</span></div>
+        <div class="logo"><span class="script">taurus artech</span><span class="sub">DESIGN CENTRAL</span></div>
+        <div class="logo"><span class="big">CJD AGRIVET</span><span class="sub">TRADING</span></div>
+        <div class="logo"><span class="big">EDILLON</span><span class="sub">MULTI-SPECIALTY CLINICS</span></div>
+        <div class="logo"><span class="big">JOHN LUMAYAG</span></div>
+        <div class="logo"><span class="script">Lechon</span><span class="sub">NATIVE SPICY LECHON</span></div>
+        <div class="logo"><span class="big">MARGIE'S CHORIZO</span><span class="sub">PREMIUM MEAT &middot; SINCE 1992</span></div>
+        <div class="logo"><span class="big">MindaROOF</span><span class="sub">TRUSTED ROOFING EXPERT</span></div>
+        <div class="logo"><span class="big">PINELAB</span><span class="sub">DIAGNOSTIC CENTER</span></div>
+        <div class="logo"><span class="big">PINETOWN</span><span class="sub">VETERINARY CLINIC</span></div>
+        <div class="logo"><span class="script">The Toothery</span></div>
+        <div class="logo"><span class="big">VLADEN</span><span class="sub">CUT &middot; FIX &middot; STYLE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h4>The Fit Club Courts</h4>
+          <p>Silway-8 (632W+C93)</p>
+          <p>Polomolok, South Cotabato</p>
+          <p class="addr-tag">Premium Pickleball E-Booking and Queuing System</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="booknow.html">Book Now</a></li>
+            <li><a href="queue.html?screen=1">Live Queue 6am</a></li>
+            <li><a href="queue.html?screen=2">Live Queue 6pm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Email:</p>
+          <p><a href="mailto:thefitclubph@gmail.com">thefitclubph@gmail.com</a></p>
+          <p>Phone: +63 999 195 3170</p>
+          <h4 style="margin-top:20px;">Follow Us</h4>
+          <a class="social" href="#" aria-label="Facebook">&#128998;</a>
+        </div>
+        <div class="feedback">
+          <h4>Send us Feedback</h4>
+          <form onsubmit="return sendFeedback(event)">
+            <input type="email" placeholder="Your Email" required />
+            <textarea placeholder="Comments / Suggestions..." required></textarea>
+            <button type="submit" class="btn btn-blue btn-sm">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 The Fit Club Courts. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

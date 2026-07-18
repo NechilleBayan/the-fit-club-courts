@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Fit Club Courts | Premium Pickleball in Polomolok</title>
+  <meta name="description" content="Reserve a court, join Open Play, and play in minutes. South Cotabato's premium pickleball club with pro-grade courts, 10-second booking, QR entry, and a live queue. Beginners welcome." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="The Fit Club Courts home">
+        <img class="brand-logo" src="logo.png" alt="The Fit Club Courts" />
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">&#9776;</button>
+      <nav class="nav-links" id="navlinks">
+        <a href="faq.html">FAQ</a>
+        <a class="accent" href="queue.html?screen=1">Live Queue</a>
+        <a href="login.html">Login</a>
+        <a class="btn btn-green btn-sm" href="booknow.html" style="color:#fff;">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero-full">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Silway-8 &middot; Polomolok, South Cotabato</span>
+        <h1>Book a court. Drop into Open Play. <span class="hl">Be on court in minutes.</span></h1>
+        <p class="lede">South Cotabato's premium pickleball club with pro-grade courts, 10-second online booking, QR entry, and a live queue so you spend your time playing, not waiting. Beginners and pros welcome.</p>
+        <div class="hero-cta">
+          <a class="btn btn-green" href="booknow.html">Book Your Slot</a>
+          <a class="btn btn-ghost" href="#demand">See This Week's Schedule</a>
+        </div>
+        <div class="hero-proof">
+          <span class="green" style="color:var(--green);font-weight:700;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          Join the Polomolok pickleball community. First-timers get a warm welcome.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ===================== LIVE DEMAND ===================== -->
+    <section class="section container" id="demand">
+      <div class="card">
+        <div class="section-head"><span class="icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span><h2>This Week's Open Play</h2></div>
+        <p class="subhead-red">Open Play Schedule: 7pm - 11pm &middot; 50 slots / day</p>
+        <p class="lead-in">Slots fill fast, and Friday is already more than halfway gone. Grab yours before it's full.</p>
+        <table class="bookings">
+          <thead>
+            <tr><th>Day / Date</th><th>Open Play</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><div class="day">Sun</div><div class="date">07/12</div></td><td class="count">00 / 50</td></tr>
+            <tr><td><div class="day">Mon</div><div class="date">07/13</div></td><td class="count">00 / 50</td></tr>
+            <tr><td><div class="day">Tue</div><div class="date">07/14</div></td><td class="count">00 / 50</td></tr>
+            <tr><td><div class="day">Wed</div><div class="date">07/15</div></td><td class="count">00 / 50</td></tr>
+            <tr><td><div class="day">Thu</div><div class="date">07/16</div></td><td class="count">00 / 50</td></tr>
+            <tr><td><div class="day">Fri</div><div class="date">07/17</div></td><td class="count">27 / 50</td></tr>
+            <tr><td><div class="day">Sat</div><div class="date">07/18</div></td><td class="count">00 / 50</td></tr>
+          </tbody>
+        </table>
+        <div class="demand-cta"><a class="btn btn-green" href="booknow.html">Reserve Your Slot</a></div>
+      </div>
+    </section>
+
+    <!-- ===================== PROBLEM ===================== -->
+    <section class="problem section">
+      <div class="container">
+        <p class="eyebrow">Sound familiar?</p>
+        <h2 class="section-title" style="color:#fff;">Pickleball shouldn't be this much hassle</h2>
+        <div class="prob-grid">
+          <div class="prob-item">
+            <span class="pi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+            <h3>Turning up to a full court</h3>
+            <p>You drive over hoping for a spot, and there's nowhere to play. Wasted trip.</p>
+          </div>
+          <div class="prob-item">
+            <span class="pi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+            <h3>No one to play with</h3>
+            <p>Solo or new in town? Finding organized games and matched partners is hard.</p>
+          </div>
+          <div class="prob-item">
+            <span class="pi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+            <h3>Standing around waiting</h3>
+            <p>No clear queue means you spend more time watching than actually playing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOLUTION ===================== -->
+    <section class="section container">
+      <div class="card">
+        <p class="eyebrow">The Fit Club way</p>
+        <h2 class="section-title">Reserve, walk in, play. No waiting, no confusion</h2>
+        <div class="split" style="margin-top:30px;">
+          <div>
+            <ul class="sol-list">
+              <li><span class="si"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><div><strong>Reserve in 10 seconds</strong><span class="d">See open slots and lock one in online. No calls, no waiting for a text back.</span></div></li>
+              <li><span class="si"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><div><strong>Skip the front-desk line</strong><span class="d">Scan your QR gate pass and walk straight onto the court.</span></div></li>
+              <li><span class="si"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span><div><strong>Always know when you're up</strong><span class="d">Track the live queue on our in-venue Big Screens, so you play more and wait less.</span></div></li>
+              <li><span class="si"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><strong>Beginners welcome</strong><span class="d">A fair rotation and a friendly community, whatever your skill level.</span></div></li>
+            </ul>
+          </div>
+          <img class="split-img" src="paddle.png" alt="Pickleball paddle and balls on a Fit Club court" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROOF ===================== -->
+    <section class="section container">
+      <p class="eyebrow">Loved by local players</p>
+      <h2 class="section-title">Real players. Real community.</h2>
+      <img class="proof-photo" src="openplay.png" alt="The Fit Club Courts Open Play community group" />
+      <div class="tcard-grid">
+        <div class="tcard">
+          <p>"Super okay yung court, malinis and hindi crowded nung naglaro kami. Sakto siya for friends na gusto lang mag-enjoy. Even better if may vending machine or drinks nearby after games."</p>
+          <div class="who">
+            <span class="avatar">NT</span>
+            <div><div class="n">Nesh T.</div><div class="r">Trying pickleball</div></div>
+          </div>
+        </div>
+        <div class="tcard">
+          <p>"We liked that the space was beginner and kid-friendly but still felt proper for a serious rally. We'll definitely come back with a bigger group."</p>
+          <div class="who">
+            <span class="avatar">SA</span>
+            <div><div class="n">Shobe A.</div><div class="r">Toddler mom &middot; weekend sessions</div></div>
+          </div>
+        </div>
+        <div class="tcard">
+          <p>"Nice kaayo ang court, clean and hayag. Lingaw even if dili pa kaayo mi maayo because of the community. Smooth among game kay tarong ang space and dili samok. Good place for friends nga gusto mag-try pickleball kay very nice ang people."</p>
+          <div class="who">
+            <span class="avatar">SA</span>
+            <div><div class="n">Sheng A.</div><div class="r">Beginner &middot; joined with barkada</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRICING ===================== -->
+    <section class="section container">
+      <p class="eyebrow">Simple, upfront rates</p>
+      <h2 class="section-title">Pick how you want to play</h2>
+      <p class="lead-in">No hidden fees. Pay for the court by the hour, or drop into social Open Play per person.</p>
+      <div class="price-grid">
+        <div class="price-card featured">
+          <span class="tag">Best for first-timers</span>
+          <h3>Open Play</h3>
+          <div class="price">&#8369;150<small> / person</small></div>
+          <p class="best">Social rotation &middot; from 6:00 PM</p>
+          <ul>
+            <li><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Join ongoing rotations solo or with friends</li>
+            <li><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Beginner &amp; Intermediate categories</li>
+            <li><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Meet the community &amp; get matched</li>
+            <li><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Track your spot on the live queue</li>
+          </ul>
+          <a class="btn btn-green" href="booknow.html">Join Open Play</a>
+        </div>
+        <div class="price-card">
+          <span class="tag" style="background:#e5e7eb;color:#374151;">Best for groups</span>
+          <h3>Book A Court</h3>
+          <div class="price">&#8369;250<small> / hour</small></div>
+          <p class="best">Private rental &middot; 6:00 AM - 5:00 PM</p>
+          <ul>
+            <li><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Reserve a whole court for exclusive use</li>
+            <li><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Bring your entire group</li>
+            <li><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Book by the hour, or several</li>
+            <li><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> Instant QR gate pass by email</li>
+          </ul>
+          <a class="btn btn-blue" href="booknow.html">Book A Court</a>
+        </div>
+      </div>
+      <p class="demand-note"><a href="pricing.html" style="color:var(--blue);font-weight:700;">See full pricing &amp; what's included &rarr;</a></p>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="section container">
+      <div class="card">
+        <p class="eyebrow">Up and running in a minute</p>
+        <h2 class="section-title">How it works</h2>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><h3>Register</h3><p>Create your account in under a minute, or sign in with Google.</p></div>
+          <div class="step"><span class="num">2</span><h3>Book or Join</h3><p>Reserve a court by the hour, or join an Open Play session.</p></div>
+          <div class="step"><span class="num">3</span><h3>Get your QR</h3><p>Your QR gate pass lands in your email instantly.</p></div>
+          <div class="step"><span class="num">4</span><h3>Scan &amp; play</h3><p>Scan at reception, watch the live queue, and get on court.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MINI FAQ ===================== -->
+    <section class="section container">
+      <p class="eyebrow">Good to know</p>
+      <h2 class="section-title">Frequently asked</h2>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What are the rates? <span class="chev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Open Play is &#8369;150.00 per person. Book A Court is &#8369;250.00 per hour for a private court rental.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What's the difference between Book A Court and Open Play? <span class="chev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Book A Court is a private reservation from 6:00 AM to 5:00 PM, so you reserve a court for your exclusive use by the hour. Open Play is a social, individual scheme from 6:00 PM where players share courts and join rotations, perfect for solo players or small groups.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Can I bring my friends? <span class="chev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>For Book A Court, yes. You're renting the whole court, so bring your group (you play on your assigned court for your booked hours). For Open Play, friends are welcome too, but each person must create an account and pay individually under the one-to-one scheme.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Do I need an account? Can I use Google? <span class="chev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Yes, a quick account lets us manage bookings and the live queue. We support Google one-click registration, so there's no extra password to remember.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Why do you ask for a nickname? <span class="chev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <div class="faq-a"><p>Your nickname is displayed on our in-venue Big Screens for live game tracking, schedules, and player assignments, so pick something recognizable to your team!</p></div>
+        </div>
+      </div>
+      <div class="faq-more"><a class="btn btn-blue btn-sm" href="faq.html">Read all FAQs</a></div>
+    </section>
+
+    <!-- ===================== LEAD CAPTURE ===================== -->
+    <section class="lead-capture section">
+      <div class="container">
+        <p class="eyebrow">Not ready to book?</p>
+        <h2>Get the weekly schedule + slot alerts</h2>
+        <p>We'll email you the week's Open Play schedule and a heads-up when slots are filling fast, so you never miss a game.</p>
+        <form class="lead-form" onsubmit="return subscribeLead(event)">
+          <input type="email" placeholder="you@email.com" required />
+          <button type="submit" class="btn btn-green">Notify Me</button>
+        </form>
+        <p class="lead-msg" id="leadMsg"></p>
+      </div>
+    </section>
+
+    <!-- ===================== FINAL CTA ===================== -->
+    <section class="section container">
+      <div class="card final-cta">
+        <h2>Ready to play?</h2>
+        <p>Reserve your slot in seconds. Beginners and pros welcome, and first-timers get a warm intro.</p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="booknow.html">Book Your Slot</a>
+          <a class="btn btn-blue" href="register.html">Create An Account</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== SPONSORS ===================== -->
+  <section class="sponsors">
+    <div class="container">
+      <h3>OUR SPONSORING PARTNERS</h3>
+      <div class="logo-grid">
+        <div class="logo"><span class="big">AQUA FROST</span><span class="sub">ICE &amp; WATER REFILLING</span></div>
+        <div class="logo"><span class="script">taurus artech</span><span class="sub">DESIGN CENTRAL</span></div>
+        <div class="logo"><span class="big">CJD AGRIVET</span><span class="sub">TRADING</span></div>
+        <div class="logo"><span class="big">EDILLON</span><span class="sub">MULTI-SPECIALTY CLINICS</span></div>
+        <div class="logo"><span class="big">JOHN LUMAYAG</span></div>
+        <div class="logo"><span class="script">Lechon</span><span class="sub">NATIVE SPICY LECHON</span></div>
+        <div class="logo"><span class="big">MARGIE'S CHORIZO</span><span class="sub">PREMIUM MEAT &middot; SINCE 1992</span></div>
+        <div class="logo"><span class="big">MindaROOF</span><span class="sub">TRUSTED ROOFING EXPERT</span></div>
+        <div class="logo"><span class="big">PINELAB</span><span class="sub">DIAGNOSTIC CENTER</span></div>
+        <div class="logo"><span class="big">PINETOWN</span><span class="sub">VETERINARY CLINIC</span></div>
+        <div class="logo"><span class="script">The Toothery</span></div>
+        <div class="logo"><span class="big">VLADEN</span><span class="sub">CUT &middot; FIX &middot; STYLE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h4>The Fit Club Courts</h4>
+          <p>Silway-8 (632W+C93)</p>
+          <p>Polomolok, South Cotabato</p>
+          <p class="addr-tag">Premium Pickleball E-Booking and Queuing System</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="booknow.html">Book Now</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="queue.html?screen=1">Live Queue 6am</a></li>
+            <li><a href="queue.html?screen=2">Live Queue 6pm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Email:</p>
+          <p><a href="mailto:thefitclubph@gmail.com">thefitclubph@gmail.com</a></p>
+          <p>Phone: +63 999 195 3170</p>
+          <h4 style="margin-top:20px;">Follow Us</h4>
+          <a class="social" href="#" aria-label="Facebook"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+        <div class="feedback">
+          <h4>Send us Feedback</h4>
+          <form onsubmit="return sendFeedback(event)">
+            <input type="email" placeholder="Your Email" required />
+            <textarea placeholder="Comments / Suggestions..." required></textarea>
+            <button type="submit" class="btn btn-blue btn-sm">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 The Fit Club Courts. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

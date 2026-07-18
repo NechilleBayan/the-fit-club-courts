@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Fit Club Courts</title>
+  <meta name="description" content="Premium Pickleball Experience in Silway-8, Polomolok, South Cotabato. Book a court, join Open Play, and track the live queue." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="The Fit Club Courts home">
+        <span class="the">The</span>
+        <span class="name"><span>Fit Club</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">&#9776;</button>
+      <nav class="nav-links" id="navlinks">
+        <a href="booknow.html">Book</a>
+        <a class="accent" href="queue.html?screen=1">Queue-1</a>
+        <a class="accent" href="queue.html?screen=2">Queue-2</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="card hero">
+      <h1><span class="paddle">&#127955;</span> The Fit Club Courts</h1>
+      <p>Premium Pickleball Experience in Silway-8, Polomolok, South Cotabato</p>
+      <div class="hero-actions">
+        <a class="btn btn-green" href="login.html">&#8677; Login</a>
+        <a class="btn btn-blue" href="register.html">&#128100;&#43; Create An Account</a>
+      </div>
+    </section>
+
+    <!-- ===================== WEEKLY BOOKINGS ===================== -->
+    <section class="card" id="bookings">
+      <div class="section-head">
+        <span class="icon">&#128202;</span>
+        <h2>Weekly Bookings</h2>
+      </div>
+      <p class="subhead-red">Open Play Schedule: 7pm - 11pm</p>
+      <table class="bookings">
+        <thead>
+          <tr><th>Day / Date</th><th>Open Play</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><div class="day">Sun</div><div class="date">07/12</div></td><td class="count">00 / 50</td></tr>
+          <tr><td><div class="day">Mon</div><div class="date">07/13</div></td><td class="count">00 / 50</td></tr>
+          <tr><td><div class="day">Tue</div><div class="date">07/14</div></td><td class="count">00 / 50</td></tr>
+          <tr><td><div class="day">Wed</div><div class="date">07/15</div></td><td class="count">00 / 50</td></tr>
+          <tr><td><div class="day">Thu</div><div class="date">07/16</div></td><td class="count">00 / 50</td></tr>
+          <tr><td><div class="day">Fri</div><div class="date">07/17</div></td><td class="count">27 / 50</td></tr>
+          <tr><td><div class="day">Sat</div><div class="date">07/18</div></td><td class="count">00 / 50</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================== WHY CHOOSE US ===================== -->
+    <section class="section">
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="grid-4">
+        <div class="feature">
+          <div class="f-title"><span class="fi">&#127955;</span> World-Class Courts</div>
+          <p>Professional-grade pickleball courts designed for performance and comfort.</p>
+        </div>
+        <div class="feature">
+          <div class="f-title"><span class="fi">&#128197;</span> Online Booking</div>
+          <p>Reserve your court instantly using our smart booking system.</p>
+        </div>
+        <div class="feature">
+          <div class="f-title"><span class="fi">&#128273;</span> QR Entry System</div>
+          <p>Fast and secure check-in using QR code gate pass.</p>
+        </div>
+        <div class="feature">
+          <div class="f-title"><span class="fi">&#128101;</span> Live Queue</div>
+          <p>Monitor active games and queue status in real-time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="card about">
+      <h2>About The Fit Club Courts</h2>
+      <p>Located in <strong>Silway 8, Polomolok, South Cotabato</strong>, The Fit Club Courts
+        offers a modern pickleball experience combining fitness, recreation, and competitive
+        play. Our system allows seamless booking, payment, and live queue management.</p>
+      <div class="btn-wrap">
+        <a class="btn btn-blue btn-sm" href="https://maps.google.com/?q=The+Fit+Club+Courts+Silway-8+Polomolok+South+Cotabato" target="_blank" rel="noopener">&#128205; Open in Google Maps</a>
+      </div>
+    </section>
+
+    <!-- ===================== OPERATING HOURS ===================== -->
+    <section class="card hours">
+      <h2>Operating Hours</h2>
+      <p class="days">Monday - Sunday</p>
+      <p class="line">6:00 AM - 6:00 PM &nbsp;Book A Court</p>
+      <p class="line">6:00 PM - 11:00 PM &nbsp;Open Play</p>
+    </section>
+
+    <!-- ===================== GENTLE REMINDERS ===================== -->
+    <section class="card reminders">
+      <h2>Gentle Reminders</h2>
+      <div class="rule-divider"></div>
+      <ul>
+        <li><span class="ri green">&#9993;</span> Check your e-mail for your QR Codes.</li>
+        <li><span class="ri green">&#128273;</span> Scan your QR code at the reception area for queue in.</li>
+        <li><span class="ri red">&#8677;</span> Logout (scan again) your QR code if you want to leave.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== HOUSE RULES ===================== -->
+    <section class="card house">
+      <h2>House Rules</h2>
+      <div class="rule-divider"></div>
+      <p class="lead">Pickleball Open Play House Rules</p>
+      <p class="intro">Open Play is for everyone. Meet new players, enjoy the game, and help build a welcoming pickleball community.</p>
+
+      <div class="rule"><span class="check">&#9989;</span><p><strong>Open Play Format:</strong> All skill levels are welcome. Play is first to 11 points (Sudden Death at 10-10).</p></div>
+      <div class="rule"><span class="check">&#9989;</span><p><strong>Queue System:</strong> Scan your QR code to log in and queue on a first-come, first-served basis.</p></div>
+
+      <div class="rules-more" id="rulesMore">
+        <div class="rule"><span class="check">&#9989;</span><p><strong>Log Out After Playing:</strong> Scan your QR code again to log out when you are done playing.</p></div>
+        <div class="rule"><span class="check">&#9989;</span><p><strong>Skill Categories:</strong> Beginner and Intermediate categories exist for reference but do not affect queue priority.</p></div>
+        <div class="rule"><span class="check">&#9989;</span><p><strong>Court Rotation:</strong> A fair rotation system applies once games end so everyone gets to play.</p></div>
+        <div class="rule"><span class="check">&#9989;</span><p><strong>No Lock-In Partners:</strong> Players and opponents will be assigned based on the queue and rotation system.</p></div>
+        <div class="rule"><span class="check">&#9989;</span><p><strong>Game Format:</strong> Games are first to 11 points. At 10-10, sudden death applies.</p></div>
+        <div class="rule"><span class="check">&#9989;</span><p><strong>Fair Play &amp; Sportsmanship:</strong> Respect all players and staff, and always play safely.</p></div>
+        <div class="rule"><span class="check">&#9989;</span><p><strong>Be Ready When Called:</strong> Stay near the court. If you are absent when called, your slot is given to the next player.</p></div>
+        <div class="rule"><span class="check">&#9989;</span><p><strong>Court Courtesy:</strong> Wait outside the playing area while others play and keep your belongings organized.</p></div>
+        <div class="rule"><span class="check">&#9989;</span><p><strong>Equipment &amp; Cleanliness:</strong> Use equipment responsibly, return it after use, and dispose of your trash properly.</p></div>
+      </div>
+
+      <div class="btn-wrap">
+        <button class="btn btn-blue btn-sm" id="rulesToggle" onclick="toggleRules()">&#128214; Read House Rules</button>
+      </div>
+    </section>
+
+    <!-- ===================== READY TO PLAY ===================== -->
+    <section class="card ready">
+      <h2>Ready to Play?</h2>
+      <p>Book your court in seconds and enjoy premium gameplay.</p>
+      <div class="hero-actions">
+        <a class="btn btn-green" href="booknow.html">&#127955; Book Now</a>
+        <a class="btn btn-blue" href="register.html">&#128100;&#43; Create An Account</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== SPONSORS ===================== -->
+  <section class="sponsors">
+    <div class="container">
+      <h3>OUR SPONSORING PARTNERS</h3>
+      <div class="logo-grid">
+        <div class="logo"><span class="big">AQUA FROST</span><span class="sub">ICE &amp; WATER REFILLING</span></div>
+        <div class="logo"><span class="script">taurus artech</span><span class="sub">DESIGN CENTRAL</span></div>
+        <div class="logo"><span class="big">CJD AGRIVET</span><span class="sub">TRADING</span></div>
+        <div class="logo"><span class="big">EDILLON</span><span class="sub">MULTI-SPECIALTY CLINICS</span></div>
+        <div class="logo"><span class="big">JOHN LUMAYAG</span></div>
+        <div class="logo"><span class="script">Lechon</span><span class="sub">NATIVE SPICY LECHON</span></div>
+        <div class="logo"><span class="big">MARGIE'S CHORIZO</span><span class="sub">PREMIUM MEAT &middot; SINCE 1992</span></div>
+        <div class="logo"><span class="big">MindaROOF</span><span class="sub">TRUSTED ROOFING EXPERT</span></div>
+        <div class="logo"><span class="big">PINELAB</span><span class="sub">DIAGNOSTIC CENTER</span></div>
+        <div class="logo"><span class="big">PINETOWN</span><span class="sub">VETERINARY CLINIC</span></div>
+        <div class="logo"><span class="script">The Toothery</span></div>
+        <div class="logo"><span class="big">VLADEN</span><span class="sub">CUT &middot; FIX &middot; STYLE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h4>The Fit Club Courts</h4>
+          <p>Silway-8 (632W+C93)</p>
+          <p>Polomolok, South Cotabato</p>
+          <p class="addr-tag">Premium Pickleball E-Booking and Queuing System</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="booknow.html">Book Now</a></li>
+            <li><a href="queue.html?screen=1">Live Queue 6am</a></li>
+            <li><a href="queue.html?screen=2">Live Queue 6pm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Email:</p>
+          <p><a href="mailto:thefitclubph@gmail.com">thefitclubph@gmail.com</a></p>
+          <p>Phone: +63 999 195 3170</p>
+          <h4 style="margin-top:20px;">Follow Us</h4>
+          <a class="social" href="#" aria-label="Facebook">&#128998;</a>
+        </div>
+        <div class="feedback">
+          <h4>Send us Feedback</h4>
+          <form onsubmit="return sendFeedback(event)">
+            <input type="email" placeholder="Your Email" required />
+            <textarea placeholder="Comments / Suggestions..." required></textarea>
+            <button type="submit" class="btn btn-blue btn-sm">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 The Fit Club Courts. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

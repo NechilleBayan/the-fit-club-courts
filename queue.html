@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Fit Club Courts Live Queue</title>
+  <meta name="description" content="Live queue board for The Fit Club Courts pickleball Open Play." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="queue-board">
+    <div class="qb-topbar">
+      <div class="qb-title">THE FIT CLUB COURTS &mdash; LIVE QUEUE</div>
+      <div class="qb-sub" id="qbSub">Open Play</div>
+      <div class="qb-clock" id="qbClock">--:--</div>
+    </div>
+
+    <div class="qb-grid" id="qbGrid"></div>
+  </div>
+
+  <script>
+    // Determine which screen (1 or 2) from ?screen=
+    var params = new URLSearchParams(window.location.search);
+    var screen = params.get('screen') === '2' ? 2 : 1;
+    document.getElementById('qbSub').textContent = screen === 2 ? 'Open Play · Evening (6 PM)' : 'Open Play · Morning (6 AM)';
+
+    var grid = document.getElementById('qbGrid');
+
+    // Four courts, each with 4 numbered rows (players join via QR scan — empty here)
+    function courtPanel(n) {
+      var rows = '';
+      for (var i = 1; i <= 4; i++) {
+        rows += '<div class="qb-row"><span class="n">' + i + '</span><span class="p"></span><span class="s"></span></div>';
+      }
+      return '<div class="qb-panel qb-court">' +
+        '<div class="qb-phead">COURT-' + n + '</div>' +
+        '<div class="qb-cols"><span>#</span><span>PLAYER</span><span class="r">START</span></div>' +
+        '<div class="qb-rows">' + rows + '</div></div>';
+    }
+
+    // Wait list panel with 30 rows
+    function waitPanel(title, cls) {
+      var rows = '';
+      for (var i = 1; i <= 30; i++) {
+        rows += '<div class="qb-row"><span class="n">' + i + '</span><span class="p"></span><span class="s"></span></div>';
+      }
+      return '<div class="qb-panel qb-wait ' + cls + '">' +
+        '<div class="qb-phead">' + title + '</div>' +
+        '<div class="qb-cols"><span>#</span><span>PLAYER</span><span class="r">START</span></div>' +
+        '<div class="qb-rows">' + rows + '</div></div>';
+    }
+
+    grid.innerHTML =
+      courtPanel(1) + courtPanel(2) + courtPanel(3) + courtPanel(4) +
+      waitPanel('WAIT LIST BEGINNER', 'beginner') +
+      waitPanel('WAIT LIST INTERMEDIATE', 'intermediate');
+
+    // Live clock
+    function tick() {
+      var d = new Date();
+      var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+      var ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12; if (h === 0) h = 12;
+      function pad(x) { return (x < 10 ? '0' : '') + x; }
+      document.getElementById('qbClock').textContent = pad(h) + ':' + pad(m) + ':' + pad(s) + ' ' + ap;
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

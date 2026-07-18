@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — The Fit Club Courts</title>
+  <meta name="description" content="The Fit Club Courts rates: Open Play ₱150 per person, Book A Court ₱250 per hour. See what's included and which is right for you." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="The Fit Club Courts home">
+        <img class="brand-logo" src="logo.png" alt="The Fit Club Courts" />
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">&#9776;</button>
+      <nav class="nav-links" id="navlinks">
+        <a href="faq.html">FAQ</a>
+        <a class="accent" href="queue.html?screen=1">Live Queue</a>
+        <a href="login.html">Login</a>
+        <a class="btn btn-green btn-sm" href="booknow.html" style="color:#fff;">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="section" style="padding-top:40px;">
+      <p class="eyebrow">Simple, upfront rates</p>
+      <h1 class="section-title" style="font-size:clamp(28px,4vw,40px);">Pricing</h1>
+      <p class="lead-in">No hidden fees, no membership lock-in. Pay for a private court by the hour, or drop into social Open Play per person. All daily bookings reset at 4:00 AM.</p>
+
+      <div class="price-grid">
+        <div class="price-card featured">
+          <span class="tag">Best for first-timers</span>
+          <h3>Open Play</h3>
+          <div class="price">&#8369;150<small> / person</small></div>
+          <p class="best">Social rotation &middot; from 6:00 PM</p>
+          <ul>
+            <li><span class="ck">&#10003;</span> Individual, social one-to-one scheme</li>
+            <li><span class="ck">&#10003;</span> Share courts &amp; join ongoing rotations</li>
+            <li><span class="ck">&#10003;</span> Beginner &amp; Intermediate categories</li>
+            <li><span class="ck">&#10003;</span> Perfect for solo players &amp; small groups</li>
+            <li><span class="ck">&#10003;</span> Track your spot on the live queue</li>
+          </ul>
+          <a class="btn btn-green" href="booknow.html">Join Open Play</a>
+        </div>
+        <div class="price-card">
+          <span class="tag" style="background:#e5e7eb;color:#374151;">Best for groups</span>
+          <h3>Book A Court</h3>
+          <div class="price">&#8369;250<small> / hour</small></div>
+          <p class="best">Private rental &middot; 6:00 AM - 5:00 PM</p>
+          <ul>
+            <li><span class="ck">&#10003;</span> Reserve a whole court for exclusive use</li>
+            <li><span class="ck">&#10003;</span> Book by the hour — or several hours</li>
+            <li><span class="ck">&#10003;</span> Bring your entire group</li>
+            <li><span class="ck">&#10003;</span> Play strictly on your assigned court</li>
+            <li><span class="ck">&#10003;</span> Instant QR gate pass by email</li>
+          </ul>
+          <a class="btn btn-blue" href="booknow.html">Book A Court</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2 class="section-title">Which one is right for me?</h2>
+        <div class="split" style="margin-top:24px;">
+          <div>
+            <ul class="sol-list">
+              <li><span class="si">&#128101;</span><div><strong>Choose Open Play if…</strong><span class="d">You're solo, new to pickleball, or want to meet people. You'll join a friendly rotation from 6 PM and get matched with other players — ₱150 per person.</span></div></li>
+              <li><span class="si">&#127942;</span><div><strong>Choose Book A Court if…</strong><span class="d">You have a group and want a private court for yourselves. Reserve by the hour between 6 AM and 5 PM for ₱250/hour and play only with your people.</span></div></li>
+              <li><span class="si">&#128241;</span><div><strong>Either way…</strong><span class="d">Book online in seconds, get a QR gate pass by email, scan in at reception, and follow the live queue on our Big Screens.</span></div></li>
+            </ul>
+          </div>
+          <img class="split-img" src="paddle.png" alt="Pickleball paddle and balls on a Fit Club court" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card final-cta">
+        <h2>Ready to play?</h2>
+        <p>Reserve your slot in seconds — beginners and pros welcome.</p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="booknow.html">Book Your Slot</a>
+          <a class="btn btn-blue btn-sm" href="faq.html">Read the FAQ</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h4>The Fit Club Courts</h4>
+          <p>Silway-8 (632W+C93)</p>
+          <p>Polomolok, South Cotabato</p>
+          <p class="addr-tag">Premium Pickleball E-Booking and Queuing System</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="booknow.html">Book Now</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="queue.html?screen=1">Live Queue 6am</a></li>
+            <li><a href="queue.html?screen=2">Live Queue 6pm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Email:</p>
+          <p><a href="mailto:thefitclubph@gmail.com">thefitclubph@gmail.com</a></p>
+          <p>Phone: +63 999 195 3170</p>
+          <h4 style="margin-top:20px;">Follow Us</h4>
+          <a class="social" href="#" aria-label="Facebook">&#128998;</a>
+        </div>
+        <div class="feedback">
+          <h4>Send us Feedback</h4>
+          <form onsubmit="return sendFeedback(event)">
+            <input type="email" placeholder="Your Email" required />
+            <textarea placeholder="Comments / Suggestions..." required></textarea>
+            <button type="submit" class="btn btn-blue btn-sm">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 The Fit Club Courts. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book A Court — The Fit Club Courts</title>
+  <meta name="description" content="Reserve your pickleball court at The Fit Club Courts, Silway-8, Polomolok." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="The Fit Club Courts home">
+        <img class="brand-logo" src="logo.png" alt="The Fit Club Courts" />
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('show')">&#9776;</button>
+      <nav class="nav-links" id="navlinks">
+        <a href="faq.html">FAQ</a>
+        <a class="accent" href="queue.html?screen=1">Live Queue</a>
+        <a href="login.html">Login</a>
+        <a class="btn btn-green btn-sm" href="booknow.html" style="color:#fff;">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card hero" style="padding:44px 34px;">
+      <h1 style="font-size:34px;"><span class="paddle">&#127955;</span> Book A Court</h1>
+      <p>Reserve a slot for Open Play. Court booking 6:00 AM - 6:00 PM &middot; Open Play 6:00 PM - 11:00 PM.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><span class="icon">&#128197;</span><h2>Select a Day</h2></div>
+      <p class="subhead-red">Open Play Schedule: 7pm - 11pm &middot; 50 slots / day</p>
+
+      <div class="slot-grid" id="dayGrid" style="margin-top:18px;"></div>
+
+      <h3 style="text-align:center;margin:34px 0 6px;letter-spacing:1px;" id="slotTitle">Select a Time Slot</h3>
+      <p class="form-note" style="text-align:center;margin:0 auto 14px;">Choose an available start time. Greyed-out slots are full.</p>
+      <div class="slot-grid" id="timeGrid"></div>
+
+      <div class="btn-wrap" style="text-align:center;margin-top:26px;">
+        <button class="btn btn-green" id="confirmBtn" onclick="confirmBooking()">Confirm Booking</button>
+      </div>
+      <p id="bookMsg" style="text-align:center;margin-top:16px;color:var(--green-dark);font-weight:700;"></p>
+    </section>
+
+  </main>
+
+  <!-- ===================== SPONSORS ===================== -->
+  <section class="sponsors">
+    <div class="container">
+      <h3>OUR SPONSORING PARTNERS</h3>
+      <div class="logo-grid">
+        <div class="logo"><span class="big">AQUA FROST</span><span class="sub">ICE &amp; WATER REFILLING</span></div>
+        <div class="logo"><span class="script">taurus artech</span><span class="sub">DESIGN CENTRAL</span></div>
+        <div class="logo"><span class="big">CJD AGRIVET</span><span class="sub">TRADING</span></div>
+        <div class="logo"><span class="big">EDILLON</span><span class="sub">MULTI-SPECIALTY CLINICS</span></div>
+        <div class="logo"><span class="big">JOHN LUMAYAG</span></div>
+        <div class="logo"><span class="script">Lechon</span><span class="sub">NATIVE SPICY LECHON</span></div>
+        <div class="logo"><span class="big">MARGIE'S CHORIZO</span><span class="sub">PREMIUM MEAT &middot; SINCE 1992</span></div>
+        <div class="logo"><span class="big">MindaROOF</span><span class="sub">TRUSTED ROOFING EXPERT</span></div>
+        <div class="logo"><span class="big">PINELAB</span><span class="sub">DIAGNOSTIC CENTER</span></div>
+        <div class="logo"><span class="big">PINETOWN</span><span class="sub">VETERINARY CLINIC</span></div>
+        <div class="logo"><span class="script">The Toothery</span></div>
+        <div class="logo"><span class="big">VLADEN</span><span class="sub">CUT &middot; FIX &middot; STYLE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h4>The Fit Club Courts</h4>
+          <p>Silway-8 (632W+C93)</p>
+          <p>Polomolok, South Cotabato</p>
+          <p class="addr-tag">Premium Pickleball E-Booking and Queuing System</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="booknow.html">Book Now</a></li>
+            <li><a href="queue.html?screen=1">Live Queue 6am</a></li>
+            <li><a href="queue.html?screen=2">Live Queue 6pm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Email:</p>
+          <p><a href="mailto:thefitclubph@gmail.com">thefitclubph@gmail.com</a></p>
+          <p>Phone: +63 999 195 3170</p>
+          <h4 style="margin-top:20px;">Follow Us</h4>
+          <a class="social" href="#" aria-label="Facebook">&#128998;</a>
+        </div>
+        <div class="feedback">
+          <h4>Send us Feedback</h4>
+          <form onsubmit="return sendFeedback(event)">
+            <input type="email" placeholder="Your Email" required />
+            <textarea placeholder="Comments / Suggestions..." required></textarea>
+            <button type="submit" class="btn btn-blue btn-sm">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 The Fit Club Courts. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // ---- Booking demo (no backend) ----
+    var DAYS = [
+      { day: 'Sun', date: '07/12', taken: 0 },
+      { day: 'Mon', date: '07/13', taken: 0 },
+      { day: 'Tue', date: '07/14', taken: 0 },
+      { day: 'Wed', date: '07/15', taken: 0 },
+      { day: 'Thu', date: '07/16', taken: 0 },
+      { day: 'Fri', date: '07/17', taken: 27 },
+      { day: 'Sat', date: '07/18', taken: 0 }
+    ];
+    var TIMES = ['7:00 PM', '8:00 PM', '9:00 PM', '10:00 PM'];
+    var selectedDay = null, selectedTime = null;
+
+    function renderDays() {
+      var g = document.getElementById('dayGrid');
+      g.innerHTML = '';
+      DAYS.forEach(function (d, i) {
+        var el = document.createElement('div');
+        var full = d.taken >= 50;
+        el.className = 'slot' + (full ? ' taken' : '');
+        el.innerHTML = '<strong>' + d.day + '</strong><br>' + d.date + '<br><span style="font-size:12px;color:var(--muted)">' + d.taken + '/50</span>';
+        if (!full) {
+          el.onclick = function () { selectDay(i, el); };
+        }
+        g.appendChild(el);
+      });
+    }
+    function selectDay(i, el) {
+      selectedDay = i; selectedTime = null;
+      document.querySelectorAll('#dayGrid .slot').forEach(function (s) { s.classList.remove('selected'); });
+      el.classList.add('selected');
+      document.getElementById('slotTitle').textContent = 'Select a Time Slot — ' + DAYS[i].day + ' ' + DAYS[i].date;
+      renderTimes();
+      document.getElementById('bookMsg').textContent = '';
+    }
+    function renderTimes() {
+      var g = document.getElementById('timeGrid');
+      g.innerHTML = '';
+      TIMES.forEach(function (t, i) {
+        var el = document.createElement('div');
+        el.className = 'slot';
+        el.textContent = t;
+        el.onclick = function () {
+          selectedTime = i;
+          document.querySelectorAll('#timeGrid .slot').forEach(function (s) { s.classList.remove('selected'); });
+          el.classList.add('selected');
+        };
+        g.appendChild(el);
+      });
+    }
+    function confirmBooking() {
+      var msg = document.getElementById('bookMsg');
+      if (selectedDay === null) { msg.style.color = 'var(--red)'; msg.textContent = 'Please select a day first.'; return; }
+      if (selectedTime === null) { msg.style.color = 'var(--red)'; msg.textContent = 'Please select a time slot.'; return; }
+      var d = DAYS[selectedDay];
+      msg.style.color = 'var(--green-dark)';
+      msg.innerHTML = '&#9989; Booking reserved for ' + d.day + ' ' + d.date + ' at ' + TIMES[selectedTime] + '. Check your e-mail for your QR code!';
+    }
+    renderDays();
+    renderTimes();
+  </script>
+</body>
+</html>
