@@ -87,6 +87,26 @@ Removed image slots not available: courts tile, action shot, QR scan, big-screen
 ratings shown (owner didn't provide counts; not fabricating). Nesh quote kept incl. its
 vending-machine suggestion (authentic).
 
+## Milestone: brand/copy polish pass — DONE
+- [x] Browser tab title -> "The Fit Club Courts | Premium Pickleball in Polomolok"
+- [x] All emoji replaced with inline monochrome Lucide SVG icons in site green
+      (#22c55e): hero check, calendar (Open Play), zap/scan/monitor/users
+      (solution), pricing checks, FAQ chevrons, footer Facebook
+- [x] "Sound familiar?" problem cards use X marks (lucide x, muted gray)
+- [x] Emoji removed from all Book/CTA buttons (nav + hero + demand + final +
+      faq/pricing/booknow/register/login across pages)
+- [x] "Pricing" removed from the nav bar on every page (footer Quick Links kept)
+- [x] Hero hook: "Book a court. Drop into Open Play." (white) + "Be on court in
+      minutes." (green .hl)
+- [x] All em-dashes removed from copy (rephrased) in index + faq
+- [x] "Join the Silway-8 pickleball community" -> "Join the Polomolok pickleball community"
+- [x] styles.css: added `.ico` inline-icon helper; .prob-item .pi + .footer .social colors
+- [x] Verified in browser (localhost:8765): every icon renders green/clean, no emoji, no em-dash
+- [x] git init + committed; pushing to github.com/NechilleBayan/the-fit-club-courts
+
+Note: hero eyebrow still reads "SILWAY-8 · POLOMOLOK, SOUTH COTABATO" (factual
+barangay location tag; user only renamed the community line). Change if desired.
+
 ### Still open / possible next steps
 - Owner may still send star counts → add star rows to testimonial cards.
 - booknow.html is still the simple demo (7-11pm slots); could be upgraded to mirror the
