@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="qpage">
 
   <header class="nav">
     <div class="container nav-inner">
@@ -27,14 +27,16 @@
     </div>
   </header>
 
-  <div class="queue-board">
-    <div class="qb-topbar">
-      <div class="qb-title">THE FIT CLUB COURTS &middot; LIVE QUEUE</div>
-      <div class="qb-sub" id="qbSub">Open Play</div>
-      <div class="qb-clock" id="qbClock">--:--</div>
-    </div>
+  <div class="qb-stage">
+    <div class="queue-board">
+      <div class="qb-topbar">
+        <div class="qb-title">THE FIT CLUB COURTS &middot; LIVE QUEUE</div>
+        <div class="qb-sub" id="qbSub">Open Play</div>
+        <div class="qb-clock" id="qbClock">--:--</div>
+      </div>
 
-    <div class="qb-grid" id="qbGrid"></div>
+      <div class="qb-grid" id="qbGrid"></div>
+    </div>
   </div>
 
   <script>

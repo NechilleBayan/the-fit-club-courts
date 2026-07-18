@@ -107,6 +107,25 @@ vending-machine suggestion (authentic).
 Note: hero eyebrow still reads "SILWAY-8 · POLOMOLOK, SOUTH COTABATO" (factual
 barangay location tag; user only renamed the community line). Change if desired.
 
+## Milestone: queue letterbox + Step 2 centering — DONE
+- booknow Step 2 day cards: .bday-grid now flex + justify-content:center
+  (cards centered as a group instead of full-width 1fr stretch); mobile row
+  stays a horizontal scroller
+- queue.html: wrapped board in .qb-stage; body.qpage
+- Desktop (>=1024px): board fits a centered 16:9 frame via
+  width/height min(100vw|vh, ...); .qb-stage fixed inset:0 black = letterbox
+  bars; site nav hidden (kiosk); rows flex:1 so all 30 wait-list rows fit with
+  no scroll; off-white panel borders + subtle row dividers; zebra striping
+  (courts neutral grey, Beginner blue, Intermediate amber). Colors/type kept
+- Tablet/mobile (<1024px): nav restored, normal scroll, 2-col courts
+  (C1,C2 / C3,C4), Beginner+Intermediate side by side at height:60vh with
+  internal scroll
+- Desktop verified in browser (fits, letterboxed, zebra, borders). Mobile
+  reflow not screenshot-verifiable (MCP capture is fixed 1568-wide) but CSS
+  follows spec
+- NOTE: site nav is intentionally hidden on the desktop queue kiosk view;
+  it still shows (with Live Queue active) below 1024px
+
 ## Milestone: booking page funnel redesign (booknow.html) — DONE
 Replaced the mixed court/Open-Play page with an intent-first 3-step funnel:
 - Shorter hero "Book Your Play Time" + hours summary
