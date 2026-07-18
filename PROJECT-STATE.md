@@ -107,6 +107,21 @@ vending-machine suggestion (authentic).
 Note: hero eyebrow still reads "SILWAY-8 · POLOMOLOK, SOUTH COTABATO" (factual
 barangay location tag; user only renamed the community line). Change if desired.
 
+## Milestone: booking page funnel redesign (booknow.html) — DONE
+Replaced the mixed court/Open-Play page with an intent-first 3-step funnel:
+- Shorter hero "Book Your Play Time" + hours summary
+- Step 1: two selectable type cards (Private Court / Open Play), selected-state
+  highlight; choosing one reveals the rest and updates all downstream copy/CTA
+- Step 2: day cards with soft status badges (Available / Filling up / N spots
+  left / Full) via statusOf(); no raw 0/50. Court mode shows all Available
+- Step 3: Open Play -> "Choose Your Arrival Time" (7-10 PM chips + session
+  helper text, CTA "Reserve Open Play Slot"); Private Court -> "Select a Time"
+  (hourly 6 AM-5 PM, PHP 250/hr, CTA "Book Private Court")
+- Rewrote inline JS (mode/day/time state, keyboard-activatable cards,
+  scrollIntoView between steps); styles: .book-hero/.step/.btype-card/.bday/
+  .time-sub/.time-note + mobile horizontal-scroll day row
+- Verified both flows end-to-end in browser
+
 ## Milestone: Open Play section conversion redesign — DONE
 Replaced the "This Week's Open Play" slot-counter table (rows of 00/50 that
 undercut the urgency copy) with a conversion layout:
