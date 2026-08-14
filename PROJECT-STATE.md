@@ -506,3 +506,128 @@ not shared was the grammar: Which shape means "this moves you forward", and whic
 - booknow.html is still the simple demo (7-11pm slots); could be upgraded to mirror the
   real calendar + 250/hr time modal discovered in the authenticated flow.
 - No real court "action"/QR/big-screen photos yet — sections that would use them omitted.
+
+## Milestone: One navigation, a scroll-aware Book Court, and a legible wordmark - DONE
+Scope: `mobile-staging/index.html`. The root site is untouched.
+
+### What was actually wrong, before anything was changed
+Three findings, and none of them was a styling slip. All three were structural.
+- Two logos on a phone. `.hero__mark` was a real element inside the hero and the sticky
+  header carries a wordmark on every route. `.hero__mark{display:none}` existed only inside
+  the 1024px block, so below that width both painted, roughly 200 vertical pixels apart.
+- Two navigations on a phone. `render()` filled `#tabhost` and `#bar-nav` from one list on
+  every navigable route, and CSS picked which one to show. So the five item bottom bar and
+  the header nav were both mounted at all times, and on the landing page the bar offered
+  Book and Open Play while the hero's own two cards were on screen saying the same thing.
+- The wordmark was the third one. `.wordmark__img` was a 118x26 box, the asset is 640x337,
+  and `background-size:contain` fits by the tighter axis: The painted mark was 49x26 inside
+  a 118px box, and the remaining 69px was empty. That is why it read as small and why the
+  brand appeared to sit in a gap. The asset was decoded and measured: Zero transparent
+  padding, so there was nothing to compensate for. The box was simply the wrong shape.
+
+### Navigation
+- One customer navigation, in the header, at every width. `PUBLIC_TABS` is now `PUBLIC_NAV`
+  and holds three destinations: Rates, Visit, My Bookings. Book and Open Play are gone from
+  it, because they are conversion actions the hero owns.
+- The bottom bar is removed from customer routes, not hidden: `#tabhost` is left empty and
+  `has-tabbar` is no longer added, so the page stops reserving 62px for a bar that is not
+  rendered. Staff keep theirs. Five destinations, no hero, no conversion action, the phone
+  menu carries none of them, and a shift is spent moving between them.
+- `menuOnly` keeps Visit out of the desktop strip, `authHide` takes My Bookings out of it
+  once there is an Account to put it behind, and `dyn` still resolves My Bookings to Find My
+  Booking when nobody is signed in rather than to a sign-in wall.
+- The phone menu is now the navigation, not an overflow, and its button is a hamburger
+  rather than three dots. It takes the destination list unfiltered, then the account rows,
+  then the two build controls: Rates, Visit, My Bookings, Log in, Day theme, Staging harness.
+- My Bookings moved into the Account dropdown when signed in, which is where `authHide`
+  sends it. Profile was already a real route, so it stays; nothing was invented for it.
+
+### The scrolled Book Court action
+- Absent while the hero's card pair is on screen, present everywhere else. The gate is a
+  geometry read on `.hero .duo` against the header's own height, in the same rAF-throttled
+  frame `syncOverHero` already uses. Not an IntersectionObserver: The earlier ghost-header
+  work recorded that one constructed in this document never delivers a callback, not even
+  the initial one, so the CTA would simply never have arrived.
+- One action, not two, and it routes through the existing `startcourt` handler, so the
+  maintenance interruption is handled by the same guard the hero card goes through and no
+  second booking route exists.
+- The state is a class on the root element, not on body, for the reason `over-hero` already
+  is: `render()` reassigns `body.className` wholesale.
+
+### Holding the bar still, which was the hard part
+- The account control and the booking action are one grid cell on a phone, stacked, one
+  visible at a time. The cell is as wide as the wider of the two at all times, so the logo,
+  the menu button, and the bar's height cannot move when the contents change. Measured in
+  both states at 320, 375, and 390: Logo at the same x, menu button at the same x, app bar
+  56px throughout. At 1280 the slot becomes a row and the hidden action reserves its width,
+  so the same thing holds: Logo at 48, Rates at 758, slot at 974 to 1217, in both states.
+- `visibility`, not `display`. `display:none` cannot be transitioned and opacity alone would
+  leave a control that is invisible and still tabbable. Delaying visibility to the end of
+  the fade gets both. `transitionstart` and `transitionend` were observed firing for opacity
+  and transform, so the fade and the 8px slide are live rather than merely declared.
+- Durations use `--dur-ui`, which is 200ms and is already zeroed under
+  `prefers-reduced-motion`, so the token carries that requirement. One extra rule cancels
+  the movement itself at that setting, which the duration alone would not do.
+
+### The wordmark
+- Sized on height, which is the axis the app bar fixes, with `aspect-ratio:640/337` deriving
+  the width. One free dimension means it cannot be stretched, squashed, or cropped.
+  `clamp(36px, 10vw, 42px)` on phones and 48px from 1024px up.
+- Measured: 68x36 at 320px, 71x38 at 375px, 91x48 at 1280px. Against the old painted 49x26
+  and 59x31 that is roughly a 45 to 55 percent increase, and the bar stayed 56px and 68px.
+- The brief asked for 88 to 108px wide. Those numbers describe a wide wordmark; this asset is
+  1.9:1, so 108px wide is 57px tall and would not fit a 68px bar with any air around it, and
+  88px wide is 46px tall in a 56px bar. Height was treated as the binding constraint, since
+  the same brief marked "do not increase the navbar height" and "do not become the focal
+  point" as the important ones. Worth one confirmation with the owner.
+
+### Also changed
+- Hero copy is "Ready when / you are.", two spans against `.hero h1 span{display:block}`, so
+  the break is structural at every width rather than a wrap a wider column could undo.
+- The over-hero header fade went up one step, .42/.20/.06 to .50/.26/.09, as asked. The
+  past-hero fade was left alone: It is mixed from the page's own surface, it was a
+  deliberate earlier decision, and the request was for more opacity, not less.
+- Login button aligned to the brief's exact values, .04 fill and .35 edge, hover .12 and .65.
+  Book Court sits one step above it at .08 and .42, hover .18 and .72.
+- The footer gained a link to `/visit`. Visit is menu-only and the menu button is a phone
+  control, so from 1024px up the page had no other way in. The label names what the page
+  actually holds: It carries no directions and no parking, and both the exact address and
+  the arrival window are marked to be confirmed on this build.
+
+### Verified in Chrome
+Served over a local http server and driven inside a same-origin iframe, which gives the
+phone widths a real viewport and real media queries rather than breakpoints flipped at
+runtime. That answers the open item from the previous milestone, for the navigation at least.
+- All six inline script blocks parse. No console errors.
+- Ten routes swept with the hash asserted before each measurement: `/`, `/rates`, `/visit`,
+  `/openplay`, `/me`, `/me/profile`, `/find`, `/court`, `/staff/today`, `/staff/scan`. One h1
+  each, no horizontal overflow anywhere, bottom bar empty on every customer route and
+  populated on both staff routes.
+- Every state in the brief was reached and measured, not assumed: 320, 375, 390, and 1280, at
+  the hero and scrolled past it, signed out and signed in, in both themes. Signing in went
+  through the harness's own `setsurface` action rather than by poking state.
+- Book Court was clicked and lands on `/court` with a task shell and no navigation.
+- Light theme over the photograph: The CTA inherits the cream edge and ink, so
+  rgba(246,244,221,.42) and #F5F3DC, which is the brief's colour exactly.
+- The footer ends at 3440 against a document height of 3439, so removing `has-tabbar` left
+  no phantom gap at the bottom of a customer page.
+- One trap worth recording, on top of the `hashchange` one already logged: A background tab
+  runs no rendering steps, so scroll events and rAF callbacks are not delivered and a
+  programmatic scroll appears to do nothing. The class had not flipped and the handler looked
+  dead; it was not. A screenshot forces a frame and flushes both. Any scroll-driven state in
+  this build has to be read after a forced render, never in the evaluation that scrolled.
+
+### Still open / possible next steps
+- Open Play is no longer reachable from the persistent navigation. The brief specified the
+  menu contents twice without it, so it was implemented as asked. From the landing page it
+  is still reachable four ways; from `/rates` or `/visit` it now takes a trip through the
+  logo. Worth one confirmation.
+- The wordmark widths land at 68 to 91px rather than the requested 88 to 108px, for the
+  aspect-ratio reason above. Confirm the trade.
+- The past-hero header fade is a 97 percent surface mix at its top edge, which is close to
+  opaque. The brief's rule 13 asks for content behind it to stay perceptible. It was left as
+  found because the same message asked for more opacity, not less. Flagging the tension.
+- `i-dots` is now an unused sprite symbol. Left in place; it costs one line.
+- The 1440px+ token block is still unexercised on a viewport that wide.
+- Owner decision still needed on rotating codes versus downloadable passes.
+- "BM Plex Mono" in the brief was read as IBM Plex Mono. Worth one confirmation.
