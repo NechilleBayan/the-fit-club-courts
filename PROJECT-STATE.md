@@ -188,7 +188,42 @@ Scope: `mobile-staging/index.html` only (its own git repo). The root site is unt
 - Verified in Chrome at 375, 753, and 1265 pixel viewports: Every static route renders with
   no JS errors, no horizontal scrolling, exactly one `h1`, and the correct navigation.
 
+## Milestone: mobile-staging post-payment QR pass workflow - DONE
+Scope: `mobile-staging/index.html` only (its own git repo). The root site is untouched.
+- Booking sequence now: choose product -> date/time/session/player count -> organizer details ->
+  a name for every participant (required above one, add/edit/remove until payment) -> summary
+  (schedule, venue, participant list, price breakdown, total) -> Maya -> confirmation.
+- Passes are built with a null token and minted only by `issuePasses()`, called from exactly one
+  place inside `verifyPayment()`. An unpaid booking has no scannable pass and no QR action.
+- Pass statuses: Valid, Checked in, Cancelled, Expired, plus Payment pending before issuance.
+  Orders now carry real `startsAt`/`endsAt`, so Upcoming/Past and expiry are decided by the clock.
+- My Bookings regrouped into Upcoming / Past / Cancelled. Each entry shows booking number, type,
+  schedule, venue, player count, payment status, and View QR pass(es) counted from the booking.
+  Complete payment where resumable, a plain status where not.
+- QR modal: native `<dialog>` (focus trap, Escape, focus restore), bottom sheet on phones, centred
+  modal on desktop, reduced-motion aware. Single participant gets one pass and Download QR only.
+  Multiple gets a carousel with arrows, swipe, arrow keys, count, and dots, plus Download all.
+- Downloads: 1080x1640 canvas pass with wordmark, QR with quiet zone, participant, booking number,
+  date/time, venue, type, status, and one instruction. Filenames
+  `TFC-BOOKING-<code>-<Name>-QR.png`. No ZIP (no archiver, no network), so Download all is one PNG
+  per participant; browsers gate the second onward behind allow-multiple-downloads and the modal
+  says so.
+- Group management: renaming after payment is a guarded reissue that mints a new code and retires
+  the old one; cancelling one participant revokes only that code; cancelling the booking revokes all.
+- Check-in: one `scanPass()` used by both the pass screen and the new `#/staff/scan`. Accept marks
+  only that pass and records the time. Duplicate, cancelled, replaced, expired, refunded, and
+  unknown each get their own rejection.
+- Deliberate removal: the 60-second rotating scan token and its countdown ring. A downloadable pass
+  cannot have a code that dies in a minute. Defence moved to single use plus revocation. Logged as
+  open question 1 in the staging README.
+- Charcoal base surface, day/night toggle in the app bar (persisted in localStorage), footer black
+  stretched to the viewport edges via a spread box-shadow rather than 100vw.
+- Verified in Chrome at 375 and 1265 pixel viewports: 30+ routes, no JS errors, no horizontal
+  scrolling, exactly one h1. Full funnel, carousel, downloads, reissue, cancellation, and every
+  scan outcome exercised.
+
 ### Still open / possible next steps
+- mobile-staging: Owner decision needed on rotating codes versus downloadable passes.
 - mobile-staging: The 1440px+ token block (64px gutter, 1400px container) is a pure token
   change and was not exercised on a physical viewport that wide.
 - Owner may still send star counts → add star rows to testimonial cards.
