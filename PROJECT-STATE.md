@@ -428,7 +428,71 @@ Scope: `mobile-staging/index.html` and the new `mobile-staging/fonts/`. The root
   so an `<img>` would mean duplicating that payload into the markup. Position moves from
   `center 28%` to `center 34%` at 1024px, where the box is a wide band rather than a tall one.
 
+## Milestone: the landing page's button vocabulary carried to every other screen - DONE
+Scope: `mobile-staging/index.html`. The root site is untouched.
+
+### The reference, read off the landing page rather than chosen
+The look was already shared, because every screen draws on the same `.btn` rules. What was
+not shared was the grammar: Which shape means "this moves you forward", and which means
+"this does something here". Four conventions were read off `scrLanding` and applied outward.
+- Forward navigation: `btn btn--secondary btn--sm`, label in a `<span>`, chevron after it.
+  This is exactly what the existing `navBtn()` helper emits, and it is what the landing's
+  "See Open Play times" and "Plan a private event" already were.
+- An in-place action takes no chevron. The landing's Retry button is the one that settles
+  this: It is the same class list and it does not move the reader, so it has no chevron.
+- Standalone secondary buttons are `--sm`. The landing carries no full-size secondary at all.
+- The two front doors are the `duoCTA()` component, not a hand-built pair.
+
+### What changed
+- Seven forward-nav buttons gained the chevron they were missing, on Rates, Booking (two),
+  Pass, Event status, My Bookings entries, and the staff Today screen. Five of them now call
+  `navBtn()` instead of repeating its markup, so they cannot drift again.
+- Three "Change" and "Back" buttons were wearing nothing, and a right chevron would have been
+  a lie on them. They took a new `backBtn()`: Chevron first, then the label, which is the
+  pairing the task-screen back control in `renderChrome` has always used. New `.btn--back`
+  class, and one CSS rule so the hover nudge travels left rather than right. It sits directly
+  after the forward rule at equal specificity, which is what wins it, and the existing
+  `prefers-reduced-motion` rule still cancels both.
+- Five full-size secondary buttons dropped to `--sm`: Save, Sign in, History, Saved groups,
+  and Profile. Two full-size ones were deliberately left, on Status and on the pass sheet,
+  because each is half of a primary/secondary pair where equal weight is the message.
+- My Bookings: "Book again" was a hand-built pair of buttons with the price on a `<small>`.
+  It is now `duoCTA(true)`, the same component and the same in-page arrangement the landing
+  uses under "Pick your way in". A price in a smaller type size inside a button was a second
+  way of saying what the duo card already says with a number, on the one screen whose reader
+  has certainly met that card before.
+
+### Deliberately not changed
+- `btn--ghost` navigations, five of them. Ghost is the dashed, quiet aside, its labels are
+  full sentences ("Read the policies. Your entries are kept."), and the landing page uses no
+  ghost button anywhere. It has no landing precedent to be made consistent with, and a
+  chevron on a two-clause sentence would read as a forward affordance it is not meant to be.
+- `btn--primary` navigations. Primary is task-screen hierarchy and the landing has none.
+
+### Verified in Chrome
+- All six inline script blocks parse. 23 routes swept: No console output, no JS errors, no
+  horizontal overflow, exactly one h1 each.
+- A scripted checker read every `.btn` in `<main>` on every route and reported class list,
+  data-action, and the leading and trailing icon per button. Zero violations of the four
+  conventions, in both themes.
+- The riskiest edit was folding `esc(encodeURIComponent(o.bookingCode))` into a `navBtn()`
+  argument. Clicked through in the live build: "Send a pass to a player" resolves
+  `/booking/XK3M%20PX9J/passes` and lands on the 4-passes screen, and "Save my details"
+  lands on `/save/o1`.
+- Stateful screens were reached properly rather than assumed: The demo harness seeded a paid
+  booking, the Open Play flow was clicked through to the players step, the court flow to
+  review, sign-in was completed to reach My Bookings, and the pass share disclosure was
+  opened to reach the button hidden behind it.
+- One trap worth recording: `go()` renders on `hashchange`, so a synchronous sweep loop
+  probes the previous route's DOM and reports a clean run against the wrong screen. Every
+  sweep here waits between navigations and asserts `location.hash` matches the route it is
+  about to measure. A rAF-based wait is not an option: It starves inside a single evaluation,
+  the same way scripted scrolling did during the ghost-header work.
+
 ### Still open / possible next steps
+- mobile-staging: The one route not swept is the second `backBtn` on court review, "Back to
+  available times", which renders only when a held time has gone. Its markup is identical to
+  the sibling that was confirmed on screen, and the file parses, but it was not seen.
 - mobile-staging: Owner decision needed on rotating codes versus downloadable passes.
 - mobile-staging: The 1440px+ token block (64px gutter, 1400px container) is a pure token
   change and was not exercised on a physical viewport that wide. Still true after the
