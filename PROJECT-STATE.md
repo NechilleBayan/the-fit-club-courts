@@ -222,10 +222,185 @@ Scope: `mobile-staging/index.html` only (its own git repo). The root site is unt
   scrolling, exactly one h1. Full funnel, carousel, downloads, reissue, cancellation, and every
   scan outcome exercised.
 
+## Milestone: full-bleed photography and the two-strip desktop header - DONE
+Scope: `mobile-staging/index.html` only (its own git repo). The root site is untouched.
+
+- Full bleed, one figure. `--bleed: calc(50vw - 50%)` is the distance from the content
+  column's edge to the viewport edge, resolved against whichever element uses it. The hero
+  and the film strip take `margin-inline: calc(-1 * var(--bleed))` and put the same figure
+  back as `padding-inline`, so the photography runs to both viewport edges while the
+  headline, the sentence, and the panels stay on the 1280px grid. Measured at 1280: hero
+  and strip both 1280 wide; logo, hero h1, film-strip h2, and section headings all at x=48.
+- The film-strip scrim moved from `.marquee__copy` to `.marquee::after` (`inset:0`, above the
+  veil, below the copy). Painted behind the copy it would have left the bled part of the
+  film unscrimmed and drawn a vertical seam down each side.
+- `#shell` now carries `overflow-x:clip` rather than relying on `body{overflow-x:hidden}`.
+  100vw counts the scrollbar, so a full-bleed section overhangs by half a scrollbar at each
+  end; before this the document really did scroll 8px sideways. clip absorbs it without
+  creating a scroll container, so the sticky header and every `position:fixed` control are
+  unaffected. Verified: `scrollWidth === clientWidth`, `scrollTo(300,y)` leaves scrollX at 0,
+  and a fixed probe inside `#shell` still anchors to the viewport.
+- Film strip verified: 18 frames, all 332.8px tall, 0.00px between every adjacent pair,
+  animation still running on a width measured at load.
+- The disappearing white rectangle. Root cause: `render()` moves focus to the screen heading
+  so a screen reader announces the route, using `tabindex="-1"`, and `[tabindex]` was inside
+  the global `:focus-visible` group. That group carries a 5px `--focus-halo` shadow, which
+  over the near-black hero is an off-white rectangle. `outline:none` alone would not have
+  removed it, because the rectangle was the shadow. Fixed by narrowing the group to
+  `[tabindex]:not([tabindex="-1"])` plus an explicit reset for `[tabindex="-1"]`. The focus
+  move stays; only the paint goes. Reproduced with a real keyboard activation: the hero h1
+  matches `:focus-visible` and now computes `outline:none`, `box-shadow:none`, `border:0`.
+  Links, buttons, and form controls keep their rings (confirmed on the account menu items).
+- Two-strip header. New `.headergroup` wraps `.utilbar` and `.appbar`, and the group is what
+  is sticky, so the strips cannot detach, overlap, or scroll independently. Measured 0.00px
+  between them, group height 105px on all 19 routes, hero top exactly at the header bottom.
+  `--header-h` publishes the combined height for scroll padding.
+- Utility strip (1024px and up, 36px): Theme toggle and Demo only, right aligned to the same
+  centred grid, on the sunken surface at 70% with a blur.
+- Navigation strip (68px): Logo left, then Book, Open Play, Rates, My Bookings, and one
+  Log in button right. 70% of `--surface-raised` with `backdrop-filter: blur(14px)`, with an
+  opaque fallback under `@supports not` and under `prefers-contrast:more`.
+- Removed from the header: Visit, the search icon, the anonymous person icon. Find My Booking
+  was the search icon's only destination and My Bookings already routes there when nobody is
+  signed in, so nothing became unreachable. Visit keeps its place in the phone bottom bar via
+  a `bottomOnly` flag on the one shared tab array, because directions are a real task on a
+  phone and a footer link on a desktop page that already prints the address.
+- Signed in, Log in becomes a compact account menu: Signed in as <name>, Profile, Log out.
+  My Bookings stays a navigation destination in both states. The menu closes on outside
+  click (capture phase, event not swallowed) and on Escape, which returns focus to its button.
+- Mobile: the bottom bar is unchanged, and the app bar is down to two controls, the wordmark
+  and one Menu button. Theme, Demo, and the account actions moved into a sheet behind it, so
+  they stop holding permanent room at 360px. The sheet is the existing dialog, so focus trap,
+  Escape, and focus restore came for free. `showModal()` is now guarded in `openDemo()` and
+  `openAppMenu()`, since the harness can be opened from inside the already-open menu.
+- Interaction: Underline grows from the left on hover, the Log in button lifts 2px, quiet
+  controls come up from secondary to primary ink, all on `--dur-ui` (200ms). Confined to
+  `(hover:hover) and (pointer:fine)`, with `prefers-reduced-motion` covering the new transforms.
+- Verified in Chrome: 19 routes, no console output at all, no JS errors, exactly one h1 per
+  route, no horizontal overflow anywhere. The mobile branch was exercised by flipping the
+  600/768/1024/1440 breakpoints at runtime, which confirmed the utility strip hidden, the
+  overflow menu shown, the header account hidden, the bottom bar fixed at the viewport bottom
+  at full width, and the theme and harness paths working from inside the sheet.
+
+## Milestone: cream and near black, two families, ghost glass - DONE
+Scope: `mobile-staging/index.html` only (its own git repo). The root site is untouched.
+
+### Palette
+- One ink and one paper, and every surface is one of the two with a little of the other in
+  it. Ink `#171717`, paper `#F5F3DC` (a warm cream, not a cold off white). Dark theme
+  surfaces `#171717` / `#1F1F1F` / `#101010`; light theme `#F5F3DC` / `#FAF9EA` / `#E9E6CB`.
+  Every hardcoded `#F4F2ED`, `#DAD7D0`, `#EAE7E1`, and `#1C1C1C` was converted, not just the
+  tokens. The no-third-hue rule is unchanged.
+
+### Type
+- Two families. **Archivo Black** for anything that names a thing: headings, prices, the
+  count in a statistic, the label on a call to action. **IBM Plex Mono** for everything else.
+  Loaded from Google Fonts with `display:swap`, which makes them the second and third network
+  requests this build performs after the carousel.
+- Read as "BM Plex Mono" in the brief and taken as IBM Plex Mono. Flagged to the owner.
+- Weight ladder: 200 note, 300 navigation, 400 body, 500 medium. Notes (legal lines, hints,
+  captions, supporting sentences) are lighter than the navigation, as asked. Hero headline is
+  `font-weight:900`; Archivo Black ships one face and `font-synthesis-weight:none` is set
+  globally so the browser serves it clean rather than smearing a fake bold over it.
+- The typography layer sits last in the sheet and every selector in it is prefixed with
+  `:root`. Not decoration: the base sheet sets weights on compound selectors such as
+  `h2.sec`, which score (0,1,1) and beat a bare `.sec` whatever the order. `:root` lifts a
+  single class to (0,2,0), which wins on class count. Verified by reading computed family and
+  weight off 20 live elements rather than by reading the CSS.
+- Eyebrows stay mono: Archivo Black at 13px, letterspaced and uppercased, closes its counters
+  and the word turns into a bar.
+
+### Ghost glass
+- Two tint directions as rgb triples, `--ghost-fill` and `--ghost-edge`, so opacity is chosen
+  at each use. Dark theme: near black wash, cream edge. Light theme: both ink, because a cream
+  edge on a cream page is not an edge. Anything on the hero overrides the edge to cream locally.
+- Blur is 1px to 1.5px everywhere. Nothing uses `opacity` on a whole component: the surface
+  alpha is low and the type is at full strength, carried by weight, edges, and text shadow.
+- Hero CTAs at the values given: Reserve a Court `rgba(8,8,8,.10)` on a `.38` cream edge,
+  Open Play `rgba(246,244,221,.10)` on a `.48` edge, both `blur(1.5px)`, hover to `.22`
+  with a 2px lift, active `.28`. Two sheer surfaces with opposite tints, not one black card
+  and one white one.
+- Cards `rgba(fill,.07)` / `.22` edge, hover `.17` / `.50`. Buttons `.08` / `.35`, hover
+  `.20` / `.65`. Login `rgba(edge,.04)` / `.38`, hover `.14` / `.72`, colour inherited so it
+  is cream over the hero and the theme's ink elsewhere.
+- Corners are soft now: `--r-btn` 4px to 14px, `--r-card` 3px to 16px, `--r-input` 12px,
+  `--r-sheet` 20px. Photography is untouched and still square: hero, film strip, `.photo`.
+- The account dropdown is the one surface left opaque. It has to be read against whatever it
+  lands on, which here is a moving photograph. Ghost glass is for things that sit still.
+
+### Header
+- No background, no border, no divider on either strip. One gradient on the group.
+- Over the hero it is the specified `rgba(5,5,5,.42 → 0)` fade with `blur(1px)`, cream ink,
+  and a text shadow on the glyphs. The shadow is what carries the navigation over the bright
+  end of the photograph, and it costs nothing in transparency, which a heavier wash would have.
+- **The hero now runs up behind the header.** This was the change that made the treatment work
+  at all: sitting above the photograph the header had nothing to be sheer against and rendered
+  as a flat dark band with a hard edge, which is the rectangle the brief asks to remove. The
+  hero takes `margin-top: -(pad-top + header-h)` and pays it back as padding, so nothing in it
+  is hidden. A `#bands:not(:empty) ~ main .hero` rule cancels the overlap when a staging band
+  is present, because that band is real content.
+- Past the hero the fade is mixed from the page's own surface at 97/93/58/0. Strong there is
+  free: it is the page colour over the page colour, so there is still no rectangle, and it is
+  what stops a heading scrolling under the navigation printing through the links. The sheer
+  treatment is for glass over a picture, not for glass over nothing.
+- `prefers-contrast:more` turns the whole header back into a solid plate with its divider.
+
+### Film strip
+- Copy centred at every width, so the desktop scrim went back to a symmetric band. A one-sided
+  gradient would have left the right half of a centred headline on bare photograph.
+- Taller: phone `clamp(210px, 54vw, 320px)`, desktop `clamp(420px, 36vw, 560px)`.
+- Veil and scrim cut hard (veil .30 to .14, scrim peak .88 to .56; desktop .24 to .10 and
+  .82 to .52) and the frames lifted to `brightness(1.24)`. The first pass at the new height
+  rendered the strip almost solid black. Readability moved onto the type, which now carries a
+  two-layer shadow.
+
+### One real bug found and fixed
+- The header needs to know when it is over the photograph, and the obvious implementation is an
+  IntersectionObserver on the hero with the root margin pulled in by the header height. In this
+  document that observer is constructed, observes its target, and **never delivers a callback,
+  not even the initial one**, so the header kept cream ink for the whole page. Confirmed with a
+  standalone probe observer, and it was not the `overflow-x:clip` (tested both ways). Replaced
+  with two rectangle reads inside the rAF-throttled scroll handler the back-to-top button
+  already runs. Verified with real mouse scrolling, not scripted `scrollTo`: scripted scroll
+  inside a single evaluation starves rAF and reports a false negative.
+- The brand mark now inverts on `:root.over-hero` as well as in the dark theme. In the day
+  theme it was a near black mark sitting on a near black photograph.
+
+### Verified in Chrome
+- 19 routes, no console output, no JS errors, exactly one h1 each, no horizontal overflow,
+  header a consistent 104px on every route.
+- Font families and weights read off 20 live elements and all on the intended step.
+- Ghost values read back from computed style and matching the brief exactly.
+- `over-hero` confirmed flipping on real scroll, clearing on task routes, restoring on return.
+- Light theme checked over the hero and past it.
+- Mobile branch exercised by flipping the breakpoints at runtime: utility strip hidden,
+  overflow menu shown, header account hidden, bottom bar fixed at the viewport bottom at full
+  width, strip 320px, hero padding-top 76px = 56 header + 20.
+
+### Deliberately not done
+- The optional collapse of the utility strip on downward scroll. With a sticky group the
+  strip's height is real flow height, so collapsing it shifts every following block up. The
+  brief requires that it never cause a jump, and the jump-free version (sticking the group at
+  `top: -utilbar-h`) only reverses at the top of the page rather than on upward scroll. Left
+  out rather than shipped half-right. Both strips stay sticky together.
+- Hero focal point is `background-size:cover` with `background-position`, not `object-fit` on
+  an `<img>`. Same behaviour, and the hero photograph is an inlined data URI in `--img-hero`,
+  so an `<img>` would mean duplicating that payload into the markup. Position moves from
+  `center 28%` to `center 34%` at 1024px, where the box is a wide band rather than a tall one.
+
 ### Still open / possible next steps
 - mobile-staging: Owner decision needed on rotating codes versus downloadable passes.
 - mobile-staging: The 1440px+ token block (64px gutter, 1400px container) is a pure token
-  change and was not exercised on a physical viewport that wide.
+  change and was not exercised on a physical viewport that wide. Still true after the
+  full-bleed pass: Chrome in this environment would not report a viewport above 1280px, so
+  1024 to 1280 is the widest band actually measured.
+- mobile-staging: The build now fetches two font families from Google Fonts, so it needs the
+  network for its typography as well as for the carousel. Offline it falls back to Impact and
+  a system mono. Self-hosting the four woff2 files would remove that.
+- mobile-staging: "BM Plex Mono" in the brief was read as IBM Plex Mono. Worth one confirmation.
+- mobile-staging: The phone layout was verified by flipping the breakpoints at runtime rather
+  than on a real narrow viewport, because the browser would not resize below about 1045px.
+  Structure, navigation, and the sheet were all confirmed; phone-width proportions were not.
 - Owner may still send star counts → add star rows to testimonial cards.
 - booknow.html is still the simple demo (7-11pm slots); could be upgraded to mirror the
   real calendar + 250/hr time modal discovered in the authenticated flow.
