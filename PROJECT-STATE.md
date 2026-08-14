@@ -377,6 +377,46 @@ Scope: `mobile-staging/index.html` only (its own git repo). The root site is unt
   overflow menu shown, header account hidden, bottom bar fixed at the viewport bottom at full
   width, strip 320px, hero padding-top 76px = 56 header + 20.
 
+## Milestone: self-hosted typefaces and a design pass across the remaining screens - DONE
+Scope: `mobile-staging/index.html` and the new `mobile-staging/fonts/`. The root site is untouched.
+
+### Fonts
+- Both families now come from `./fonts`. Nothing in the build reaches a font CDN, and there is
+  no third party in the request path for a page that shows someone's booking. Verified in
+  Chrome: Zero requests leave the origin.
+- Ten files, not the four estimated earlier. Both families are published split into latin and
+  latin-ext, and the split has to be kept: The peso sign is U+20B1, which sits in latin-ext
+  rather than latin. Shipping only the latin file would render every price with its numerals in
+  Archivo Black and its currency symbol in the fallback font, mid-word. Confirmed both ways:
+  `document.fonts.check` reports coverage in both families, and `archivo-black-latin-ext-400`
+  is fetched on the landing page, which is where the first peso sign appears.
+- The `unicode-range` on each pair keeps the second file off the wire until a page needs it.
+  Only the two faces the first screen paints with are preloaded. 164KB for all ten.
+- SIL Open Font License 1.1 for both. `fonts/OFL.txt` carries the licence and the attribution.
+- The monospaced weight ladder then moved up one step, to 300 note, 400 navigation, 500 body,
+  600 medium. IBM Plex Mono runs lighter than a proportional face at the same number, and at
+  200 the note text read as grey rather than as type. Every rung moved together, so the
+  relationships are unchanged: Notes are still the lightest thing on the page and the
+  navigation is still lighter than body copy. The 600 face is bundled and the 200 was dropped,
+  since nothing uses it. Still ten files and still 164KB.
+
+### Design pass across the remaining screens
+- The palette and the two families reached every screen through the tokens, but the component
+  rules did not. Audited every route by reading computed background colour and border radius
+  off each class, rather than by eye, then brought the stragglers into line: List rows, radio
+  rows, segmented controls, form fields, chips, banners, status plates, the consent row, the
+  court diagram, the drag rail and its hint, and the step rail. All now take the same sheer
+  wash on a thin edge with 1px of blur and the build's soft corner.
+- Left opaque deliberately: Selected states (a chosen day, a pressed segment, a checked radio
+  row, a completed step), where an opaque fill is the message rather than the decoration; the
+  dock and the account dropdown, both of which sit over moving content and must be readable
+  against anything; and the black footer band.
+- Removed the hover response from `.card`. A hover state is a promise that something happens on
+  click, and `.card` is a content block that is never a button or a link here. Controls keep
+  theirs, and form fields gained a border response.
+- Verified across 19 routes in both themes: No console output, no JS errors, one h1 each, no
+  horizontal overflow, the harness still opens.
+
 ### Deliberately not done
 - The optional collapse of the utility strip on downward scroll. With a sticky group the
   strip's height is real flow height, so collapsing it shifts every following block up. The
@@ -394,9 +434,6 @@ Scope: `mobile-staging/index.html` only (its own git repo). The root site is unt
   change and was not exercised on a physical viewport that wide. Still true after the
   full-bleed pass: Chrome in this environment would not report a viewport above 1280px, so
   1024 to 1280 is the widest band actually measured.
-- mobile-staging: The build now fetches two font families from Google Fonts, so it needs the
-  network for its typography as well as for the carousel. Offline it falls back to Impact and
-  a system mono. Self-hosting the four woff2 files would remove that.
 - mobile-staging: "BM Plex Mono" in the brief was read as IBM Plex Mono. Worth one confirmation.
 - mobile-staging: The phone layout was verified by flipping the breakpoints at runtime rather
   than on a real narrow viewport, because the browser would not resize below about 1045px.
