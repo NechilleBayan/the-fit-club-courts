@@ -162,7 +162,35 @@ undercut the urgency copy) with a conversion layout:
 - Shared nav header added to queue.html board; Live Queue active there
 - Remaining page-title/pricing/queue em-dashes removed
 
+## Milestone: mobile-staging responsive desktop and CTA pass - DONE
+Scope: `mobile-staging/index.html` only (its own git repo). The root site is untouched.
+- Responsive system driven purely by viewport width and input capability. Three widths
+  tracked separately: `--shell-max` (page container), `--measure` (body-copy line length),
+  `--content-max` (small-screen reading column for the sheet and dock).
+  Phone 20px gutter, 600px 28px/38rem, 768px 40px/44rem, 1024px 48px/1280px, 1440px 64px/1400px.
+- Two navigations, one set of destinations, both built from the same tab arrays in one pass
+  of `render()`. Bottom bar below 1024px, sticky header (logo left, links right, search and
+  account far right) from 1024px up. Exactly one is in the DOM at any width; both removed on
+  task routes. Current page marked by accent line plus weight, never a pill.
+- Landing page returns `wide:true` and is the only screen that takes the whole container.
+  Hero and film strip run to the container edges; task routes keep a reading column.
+  Desktop composition: left-column hero, two-column "Open right now" beside the proof
+  numbers, wide choice panels, four-across steps.
+- CTAs are transparent with thin high-contrast borders and restrained blur. No opaque
+  plates. Hover (lift 2-3px, wash, arrow slide, 200ms) is confined to
+  `@media (hover:hover) and (pointer:fine)`; focus ring and `prefers-reduced-motion` intact.
+- Radii cut near square across the build; hero, film strip, and all photography square cornered.
+- Fixed: The film-strip scrim was `radial-gradient(ellipse 78% 64%)`, whose lengths are radii
+  not diameters, so the fade never finished inside the strip and the film rendered black at
+  every width. Replaced with a band gradient.
+- Copy: Supporting sentences moved inside the two choices in "Pick your way in"; the loose
+  sentence under the film strip removed.
+- Verified in Chrome at 375, 753, and 1265 pixel viewports: Every static route renders with
+  no JS errors, no horizontal scrolling, exactly one `h1`, and the correct navigation.
+
 ### Still open / possible next steps
+- mobile-staging: The 1440px+ token block (64px gutter, 1400px container) is a pure token
+  change and was not exercised on a physical viewport that wide.
 - Owner may still send star counts → add star rows to testimonial cards.
 - booknow.html is still the simple demo (7-11pm slots); could be upgraded to mirror the
   real calendar + 250/hr time modal discovered in the authenticated flow.
